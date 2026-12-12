@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mur de révision</title>
+<meta name="claude:search" content="Jeu de révision en français sur l'entrepreneuriat : validation de l'idée, entreprise, étude de marché. On répond à des quiz, cartes de définitions, textes à trous, exercices d'ordre et de tri. Chaque notion sue pose une brique de terre sur un mur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1512);--ink:light-dark(#2b1710,#f7ebe4);--mut:light-dark(#6f5348,#c9aea2);--pan:light-dark(#f8ebe4,#2d201b);--line:light-dark(#dcc2b5,#553d33);--ter:#a63f1f;--link:light-dark(#8f3316,#ff9d78);--sky:light-dark(#a9dcef,#16384a);--sol:light-dark(#d9915f,#5b3522);--ok:light-dark(#17693a,#7fdca2);--okb:light-dark(#dff3e5,#173a26);--ko:light-dark(#a3122a,#ff9aa8);--kob:light-dark(#fde5e8,#4a1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(23px,3.4vw,30px)}
+p{margin:0}button,textarea,input{font:inherit;color:inherit}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+button{cursor:pointer;min-height:46px;border-radius:8px;border:2px solid var(--line);background:var(--bg);padding:9px 16px;font-weight:600;text-align:left}
+button:hover{border-color:var(--ter)}:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;box-shadow:0 0 0 2px #2b1710}
+button.p{background:var(--ter);border-color:var(--ter);color:#fff;text-align:center}button.p:hover{filter:brightness(1.12)}
+#ciel{background:var(--sky)}#ciel .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end;padding-top:30px}
+#txt{padding-bottom:34px;display:grid;gap:14px;justify-items:start}#txt p{max-width:38ch}
+#mur{display:grid;gap:4px;padding:0 6px}
+.rg{display:flex;gap:4px;height:clamp(17px,3vw,25px)}.b{flex:1;border-radius:3px;border:1.5px dashed light-dark(#4d8ba3,#4f8299)}.b.h{flex:.48}.rg .v{visibility:hidden}
+.b.on{border:0;background:linear-gradient(#c96a41,#b4532d);box-shadow:inset 0 -3px #8e3d1e,inset 0 2px #dd8a63}.b.on:nth-child(3n){background:linear-gradient(#d67c50,#bf6238)}.b.on:nth-child(4n+1){background:linear-gradient(#bb5730,#a24623)}
+.b.new{animation:t .5s}@keyframes t{0%{transform:translateY(-60px);opacity:0}70%{transform:translateY(3px)}}
+#sol{height:20px;background:var(--sol)}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 3px 6px}#tabs button{flex:1 0 172px;display:grid;gap:1px}#tabs small{font-weight:400;font-size:14px}#tabs [aria-pressed=true]{background:var(--ter);border-color:var(--ter);color:#fff}
+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:18px}#modes button{display:grid;gap:3px;align-content:start;padding:16px;background:var(--pan);border-color:transparent}#modes button:hover:enabled{border-color:var(--ter)}#modes b{font-size:19px}#modes span{font-weight:400;font-size:15px;color:var(--mut)}#modes button:disabled{opacity:.6;cursor:default}
+#plan{background:var(--pan);margin-top:22px;padding-block:30px}#plan ol{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}#plan h3{margin-bottom:5px;font-size:19px}
+footer{padding-block:24px 40px;color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}footer p{flex:1 1 320px}
+#jeu{max-width:760px;padding-block:20px 60px}#haut{display:flex;gap:14px;align-items:center;margin-bottom:22px}#haut button{flex:none}#bar{flex:1;height:12px;background:var(--pan);border-radius:6px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--ter);transition:width .25s}#sc{font-weight:700;font-variant-numeric:tabular-nums}
+#q{display:grid;gap:16px}.typ{color:var(--link);font-weight:700;font-size:15px}.ch{display:grid;gap:10px}.ch button{width:100%;font-weight:500}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.cat button{text-align:center;font-weight:700}
+.ch .ok,.ok{background:var(--okb);border-color:var(--ok)}.ch .ko,.ko{background:var(--kob);border-color:var(--ko)}
+.fb{padding:14px 16px;border-radius:8px;display:grid;gap:5px}.fb b{font-size:18px}.fb.ok b{color:var(--ok)}.fb.ko b{color:var(--ko)}
+.def{background:var(--pan);border-radius:10px;padding:22px;font-size:19px;min-height:120px}.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1 1 150px;text-align:center}
+form{display:grid;gap:16px}.trou{font-size:19px;line-height:2.4}.trou input{width:8.6em;max-width:100%;height:42px;padding:4px 9px;border:2px solid var(--line);border-radius:6px;background:var(--bg);font-size:17px}.trou input.ok{border-color:var(--ok);background:var(--okb)}.trou input.ko{border-color:var(--ko);background:var(--kob)}.trou em{font-style:normal;font-weight:700;color:var(--ok)}
+.ord{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}.ord li{counter-increment:n;padding:10px 14px;border-radius:8px;background:var(--pan);display:flex;gap:12px}.ord li::before{content:counter(n);font-weight:800;color:var(--link)}
+textarea{width:100%;min-height:230px;padding:14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}label.k{display:flex;gap:12px;padding:10px 12px;background:var(--pan);border-radius:8px;cursor:pointer}label.k input{width:22px;height:22px;flex:none;accent-color:#a63f1f;margin-top:2px}
+#tps{height:10px;background:var(--pan);border-radius:5px;overflow:hidden}#tps i{display:block;height:100%;background:var(--ter)}
+.grand{font-size:56px;font-weight:800;line-height:1}[hidden]{display:none!important}
+@media(max-width:760px){#ciel .w{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:22px}#txt{padding-bottom:14px}#modes{grid-template-columns:repeat(2,minmax(0,1fr))}#plan ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#modes button{padding:12px}#modes b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="acc">
+<section id="ciel"><div class="w"><div id="txt"><h1>Monte ton mur de révision</h1><p id="etat"></p><button class="p" id="go">Commencer une séance</button></div><div id="mur" role="img"></div></div><div id="sol"></div></section>
+<div class="w"><nav id="tabs" aria-label="Choisir un thème"></nav><div id="modes"></div></div>
+<section id="plan"><div class="w"><h2>Le plan jusqu'à la composition</h2><ol>
+<li><h3>Samedi 12</h3><p>Validation de l'idée : définitions, textes à trous, tri. Puis lis le cas des BTC corrigé (fichier 04).</p></li>
+<li><h3>Dimanche 13</h3><p>Rédige la validation d'une idée sans aide. Ensuite l'entreprise, l'idée et l'opportunité, puis l'étude de marché.</p></li>
+<li><h3>Lundi 14, avant l'épreuve</h3><p>Seulement « Mes erreurs » et les définitions mot pour mot. Rien de nouveau.</p></li></ol></div></section>
+<footer class="w"><p>Questions préparées par Claude à partir du cours et des notes de classe. Les exemples BTP sont des ajouts. La progression reste sur cet appareil.</p><button id="raz">Effacer ma progression</button></footer>
+</main>
+<main id="jeu" class="w" hidden><div id="haut"><button id="quit">Quitter</button><div id="bar"><i></i></div><span id="sc"></span></div><div id="q" aria-live="polite"></div></main>
+<script>
+{
+// Contenu du site. Les QCM des chapitres 1 à 4 sont ajoutés par construire.py à partir des fichiers 05.
+// c = cartes [id, notion, définition, 1 si mot pour mot] ; q = QCM [id, question, bonne réponse, [mauvaises], explication]
+// t = textes à trous ; o = remise en ordre ; s = tri [id, phrase, catégorie, explication] ; r = rédaction
+const DATA = {
+val:{nom:"Validation de l'idée",ch:"Chapitre 4, priorité",
+ c:[
+ ["v1","Validation de l'idée d'entreprise","Le processus qui consiste à vérifier si une idée d'entreprise est pertinente, réalisable et capable de répondre à un véritable besoin. Elle permet de savoir si l'idée mérite d'être transformée en un projet entrepreneurial.",1],
+ ["v2","Étude de marché","Une démarche qui consiste à collecter et à analyser des informations sur le marché dans lequel on souhaite entreprendre.",1],
+ ["v3","Besoin","Un sentiment de manque ressenti par un individu, le poussant à agir à un instant donné dans une situation donnée.",1],
+ ["v4","Désir","Un moyen privilégié pour satisfaire un ou plusieurs besoins fondamentaux.",1],
+ ["v5","Déterminer les composantes de l'idée","Préciser les biens ou services, le besoin auquel ils répondent et leurs points forts."],
+ ["v6","Délimiter le marché visé a priori","Préciser, sans certitudes, quel type de clientèle est ciblé de prime abord."],
+ ["v7","Vérifier le réalisme","Résumer l'idée dans un tableau : atouts, points faibles, menaces, opportunités, conclusion."],
+ ["v8","Analyser les contraintes","Repérer ce qui gêne le projet : nature du produit ou service, marché, réglementation."]],
+ q:[
+ ["vq1","Qui confirme ou infirme les intuitions sur la clientèle ?","L'étude de marché, faite plus tard",["La description de l'activité","Le logo","Le capital social"],"Pendant la validation, on délimite le marché a priori, sans certitudes."],
+ ["vq2","Pourquoi parler du projet à des professionnels de la création d'entreprise ?","Ils apportent un regard extérieur, avisé et neutre",["Ils paient les impôts du projet","Ils remplacent les clients","La loi oblige à leur vendre l'idée"],"Ils sont aussi tenus au secret professionnel."],
+ ["vq3","« Je voudrais ouvrir une boutique de vêtements. » Selon le cours, cette phrase est :","insuffisante, car l'idée n'est pas précisée",["une idée déjà validée","une étude de marché","une opportunité certaine"],"La même idée peut prendre plusieurs formes, pour plusieurs publics."],
+ ["vq4","Le cours cite comme point fort d'un produit :","la démonstration probante d'un prototype",["le prix le plus élevé","le nombre de concurrents","la taille du bureau"],"Autres exemples : technologie protégée, réputation, notoriété."],
+ ["vq5","Quand valide-t-on l'idée ?","Avant d'engager du temps et de l'argent dans le montage du projet",["Après la première année","Après le recrutement","Quand le prêt est remboursé"],"On vérifie d'abord la pertinence de l'idée."],
+ ["vq6","Dans le cas des BTC, quels clients le professeur cite-t-il ?","Propriétaires de bâtiments, entreprises de construction, promoteurs immobiliers",["Hôpitaux, écoles, banques","Touristes et voyageurs","Uniquement l'État"],"C'est dans son début de correction."],
+ ["vq7","Dans le cas des BTC, quel service complète la vente des blocs ?","La formation de maçons",["La vente de voitures","L'assurance maladie","La location de bureaux"],"Le professeur cite aussi la livraison sur chantier et plusieurs modèles."],
+ ["vq8","La validation de l'idée et l'étude de marché sont :","différentes, mais complémentaires",["deux mots pour la même chose","opposées","inutiles ensemble"],"La validation vérifie le réalisme ; l'étude de marché collecte et analyse les informations sur le marché."]],
+ t:[
+ ["vt1","Validation de l'idée","C'est le [processus] qui consiste à [vérifier] si une idée d'entreprise est [pertinente], [réalisable] et capable de répondre à un véritable [besoin]. Elle permet de savoir si l'idée mérite d'être transformée en un [projet] entrepreneurial."],
+ ["vt2","Étude de marché","C'est une [démarche] qui consiste à [collecter] et à [analyser] des informations sur le [marché] dans lequel on souhaite entreprendre."],
+ ["vt3","Besoin","Le besoin est un sentiment de [manque] ressenti par un [individu], le poussant à [agir] à un instant donné dans une situation donnée."],
+ ["vt4","Désir","Le désir est un moyen [privilégié] pour [satisfaire] un ou plusieurs besoins [fondamentaux]."]],
+ o:[
+ ["vo1","Les 6 étapes de la validation, dans l'ordre",["Déterminer les composantes de l'idée","Délimiter le marché visé a priori","Décrire l'activité de façon très précise","Collecter les informations essentielles","Analyser les contraintes","Vérifier le réalisme de l'idée"]],
+ ["vo2","Le tableau du réalisme, dans l'ordre du cours",["Atouts","Points faibles","Menaces","Opportunités","Conclusion"]],
+ ["vo3","Les questions qui précisent l'idée, dans l'ordre du cours",["Quels services ou produits ?","Pour quels profils de clients ?","Pour desservir quels besoins ?","Quels « plus » ?"]],
+ ["vo4","Le plan d'une copie de validation",["Phrase d'entrée : la question pose le problème de…","Définir la validation de l'idée","Appliquer les étapes primaires au cas","Appliquer les étapes secondaires au cas","Conclure : réaliste, à remodeler ou à abandonner"]]],
+ s:[
+ {titre:"Étape primaire ou secondaire ?",cat:["Primaire","Secondaire"],l:[
+ ["vs1","Décrire l'activité en peu de phrases","Primaire"],
+ ["vs2","Parler à un professionnel de la création d'entreprise","Secondaire","C'est dans la collecte des informations."],
+ ["vs3","Chercher les points forts du produit","Primaire","Cela fait partie des composantes de l'idée."],
+ ["vs4","Remplir le tableau atouts, points faibles…","Secondaire","C'est la vérification du réalisme."],
+ ["vs5","Dire quelle clientèle on pense toucher","Primaire","C'est le marché visé a priori."],
+ ["vs6","Étudier les contraintes de réglementation","Secondaire"]]},
+ {titre:"Où le placer dans le tableau du réalisme ?",cat:["Atout","Point faible","Menace","Opportunité"],l:[
+ ["vs7","Le promoteur maîtrise la technique des BTC","Atout","C'est une force du porteur du projet."],
+ ["vs8","Les économies du promoteur sont limitées","Point faible","La faiblesse vient du projet lui-même."],
+ ["vs9","L'activité risque d'être bientôt réglementée","Menace","C'est l'exemple du cours."],
+ ["vs10","L'État lance un programme de logements en matériaux locaux","Opportunité","Cela vient de l'extérieur et aide le projet."],
+ ["vs11","Le projet dépend d'un seul sous-traitant","Point faible","C'est l'exemple du cours."],
+ ["vs12","L'équipe est soudée et complémentaire","Atout","C'est l'exemple du cours."],
+ ["vs13","De nouveaux vendeurs de parpaings baissent leurs prix","Menace","Cela vient de l'extérieur et gêne le projet."],
+ ["vs14","Un promoteur immobilier cherche un fournisseur de blocs","Opportunité","Cela vient de l'extérieur et aide le projet."]]},
+ {titre:"Quelle contrainte ?",cat:["Produit ou service","Marché","Réglementation"],l:[
+ ["vs15","Le bloc de terre craint l'eau","Produit ou service"],
+ ["vs16","Il faut une autorisation pour extraire la terre","Réglementation"],
+ ["vs17","Les clients choisissent le parpaing par habitude","Marché"],
+ ["vs18","Les blocs doivent sécher plusieurs jours","Produit ou service"],
+ ["vs19","L'entreprise doit être enregistrée","Réglementation"],
+ ["vs20","Beaucoup de concurrents sont déjà installés","Marché"]]},
+ {titre:"Validation ou étude de marché ?",cat:["Validation de l'idée","Étude de marché"],l:[
+ ["vs21","Vérifier rapidement si l'idée est réaliste","Validation de l'idée"],
+ ["vs22","Analyser les prix pratiqués sur le marché","Étude de marché"],
+ ["vs23","Connaître la taille du marché","Étude de marché"],
+ ["vs24","Savoir si l'idée mérite de devenir un projet","Validation de l'idée"]]}],
+ r:[
+ ["vr1","En quoi consiste la validation d'une idée et quels en sont les procédés ?",["Phrase d'entrée : « Cette question soumise à notre réflexion pose le problème de la validation… »","Définition de la validation : pertinente, réalisable, véritable besoin","Les 3 étapes primaires, dans l'ordre","Les 3 étapes secondaires, dans l'ordre","Un exemple BTP","Une conclusion : réaliste, à remodeler ou à abandonner"],"Corrigé complet : Chapitres 3 et 4, fichier 04, question 9."],
+ ["vr2","Un étudiant veut fabriquer des blocs de terre comprimée (BTC). Procédez à la validation de son idée.",["Introduction avec la définition de la validation","Services : production et vente, livraison, formation de maçons, plusieurs modèles","Besoin : difficultés des propriétaires et promoteurs, avantages des BTC","Points forts du projet","Marché visé a priori, avec « En supposant que… »","Description précise de l'activité en une ou deux phrases","Informations à collecter et avis d'un professionnel","Contraintes : produit, marché, réglementation","Tableau : atouts, points faibles, menaces, opportunités","Conclusion claire sur le réalisme"],"Corrigé complet : Chapitres 3 et 4, fichier 04, cas 2."],
+ ["vr3","Une diplômée veut louer du petit matériel de chantier dans sa commune. Procédez à la validation de son idée.",["Définition de la validation en introduction","Composantes : services, besoin constaté, points forts","Marché a priori et description précise","Informations, contraintes, tableau du réalisme","« En supposant que… alors, du fait que… »","Conclusion"],"Éléments attendus : Chapitres 3 et 4, fichier 05, mini-cas C4."]]},
+idee:{nom:"Idée et opportunité",ch:"Chapitre 4",
+ c:[
+ ["i1","Idée d'entrepreneuriat","Une représentation mentale d'un produit, d'un service ou d'une activité économique qui pourrait créer de la valeur pour un groupe de personnes. Elle constitue l'embryon d'un projet.",1],
+ ["i2","Opportunité d'entrepreneuriat","Une situation favorable à la création de valeur par l'introduction d'un nouveau produit ou service.",1],
+ ["i3","Défectuologie","Recenser tous les défauts d'un produit ou d'un service, les classer, puis chercher des solutions."],
+ ["i4","Innovation croisée","Appliquer à un domaine ce qui fonctionne dans un autre."],
+ ["i5","Reprise d'entreprise","Reprendre les activités d'une entreprise déjà existante."],
+ ["i6","Franchise","Un acteur accorde à un autre le droit de reprendre son concept et de vendre ses produits ou services, moyennant une compensation financière."],
+ ["i7","Innovation de produit","Elle porte sur le produit ou service vendu, en termes de fonctionnalité."],
+ ["i8","Innovation de procédé","Elle porte sur la manière d'élaborer et de distribuer l'offre, en termes de coût et de qualité."]],
+ q:[],
+ t:[
+ ["it1","Idée d'entrepreneuriat","Une idée d'entrepreneuriat est une [représentation] [mentale] d'un produit, d'un service ou d'une activité économique qui pourrait créer de la [valeur] pour un groupe de personnes. Elle constitue l'[embryon] d'un projet."],
+ ["it2","Opportunité d'entrepreneuriat","C'est une situation [favorable] à la [création] de [valeur] par l'[introduction] d'un nouveau produit ou service."]],
+ o:[
+ ["io1","De l'idée à l'opportunité : les 3 conditions, dans l'ordre du cours",["Créer de la valeur pour quelqu'un (le pourquoi)","Être faisable (le comment)","Être rentable (le combien)"]],
+ ["io2","Répondre à une question « différence »",["Phrase d'entrée : la question pose le problème de la distinction…","Définir la première notion","Définir la deuxième notion","Donner la différence","Conclure"]]],
+ s:[
+ {titre:"Source classique ou secondaire ?",cat:["Source classique","Source secondaire"],l:[
+ ["is1","Observer la vie quotidienne","Source classique"],
+ ["is2","Étudier les concurrents","Source secondaire"],
+ ["is3","Observer ses clients","Source classique"],
+ ["is4","Lire des revues et voyager","Source secondaire","C'est la culture générale et la curiosité."],
+ ["is5","Observer son milieu de travail","Source classique"]]},
+ {titre:"Quel type d'idée ?",cat:["Reprise","Franchise","Innovation"],l:[
+ ["is6","Racheter une briqueterie dont le patron part à la retraite","Reprise"],
+ ["is7","Payer pour vendre sous l'enseigne d'une marque connue","Franchise"],
+ ["is8","Réduire le gaspillage de béton avec une nouvelle méthode","Innovation","C'est une innovation de procédé."],
+ ["is9","Proposer un modèle de bloc qui n'existait pas","Innovation","C'est une innovation de produit."]]}],
+ r:[["ir1","Définissez l'idée et l'opportunité d'entrepreneuriat et relevez ce qui les distingue.",["Phrase d'entrée sur la distinction","Définition de l'idée, mot pour mot","Définition de l'opportunité, mot pour mot","Différence : la création de valeur","Les 3 conditions : valeur, faisable, rentable","Exemple BTP et conclusion"],"Corrigé complet : Chapitres 3 et 4, fichier 04, question 4."]]},
+ent:{nom:"L'entreprise",ch:"Chapitre 3",
+ c:[
+ ["e1","Entreprise (code des investissements)","Toute unité de production, de transformation ou de distribution de biens ou de services à caractère marchand, constituée par une personne physique ou morale établie légalement en République du Bénin.",1],
+ ["e2","Environnement de l'entreprise","L'ensemble des facteurs extérieurs à l'entreprise et qui ont une influence sur elle."],
+ ["e3","Finalités de l'entreprise","Les raisons pour lesquelles elle est acceptée par son environnement."],
+ ["e4","Établissement","Entreprise d'une seule personne, sans capital à constituer, mais avec une responsabilité illimitée sur les biens propres."],
+ ["e5","SARL","Société à capital libre, dont les associés détiennent des parts sociales et répondent des dettes à concurrence de leurs apports."],
+ ["e6","Société anonyme (SA)","Société dont les associés détiennent des actions ; capital minimum de 10 millions de FCFA."],
+ ["e7","GIE","Groupement d'au moins deux personnes, pour une durée déterminée, qui facilite ou développe l'activité économique de ses membres."],
+ ["e8","Société coopérative","Groupement autonome de personnes où la propriété et la gestion sont collectives et le pouvoir exercé démocratiquement."]],
+ q:[["eq1","Quelles sont les six fonctions citées par le cours ?","Logistique, production, direction, commerciale, financière, ressources humaines",["Achat, vente, stock, sport, presse, droit","Idée, marché, prix, produit, place, promotion","Primaire, secondaire, tertiaire, publique, privée, mixte"],"Astuce : L-P-D-C-F-R."]],
+ t:[["et1","Entreprise (code des investissements du Bénin)","Toute unité de [production], de [transformation] ou de [distribution] de biens ou de services à caractère [marchand], constituée par une personne [physique] ou [morale] établie [légalement] en République du Bénin."]],
+ o:[
+ ["eo1","De la plus petite à la plus grande entreprise",["Micro : moins de 10 personnes, jusqu'à 30 millions","Petite : moins de 50, jusqu'à 150 millions","Moyenne : moins de 200, jusqu'à 2 milliards","Grande : plus de 200, plus de 2 milliards"]],
+ ["eo2","Choisir une forme juridique dans une copie",["Citer toutes les formes juridiques","Donner les avantages et les inconvénients","Poser l'hypothèse : « En supposant que… »","Choisir : « alors, du fait que…, la forme appropriée est… »"]]],
+ s:[
+ {titre:"Macro ou micro-environnement ?",cat:["Macro","Micro"],l:[
+ ["es1","Les fournisseurs de ciment","Micro"],
+ ["es2","Les lois sur la construction","Macro","C'est un facteur juridique."],
+ ["es3","La croissance de la population","Macro","C'est un facteur démographique."],
+ ["es4","Les sous-traitants","Micro"],
+ ["es5","Une nouvelle technologie de béton","Macro","C'est un facteur technologique."],
+ ["es6","Les concurrents","Micro"]]},
+ {titre:"Quel secteur ?",cat:["Primaire","Secondaire","Tertiaire"],l:[
+ ["es7","Une ferme de maïs","Primaire","Elle utilise le facteur naturel."],
+ ["es8","Une usine de parpaings","Secondaire","Elle transforme des matières premières."],
+ ["es9","Un bureau qui suit les chantiers","Tertiaire","Il rend un service."]]}],
+ r:[["er1","Quelles sont les formes juridiques d'entreprises au Bénin et laquelle conseillez-vous à trois ingénieurs qui s'associent ?",["Phrase d'entrée et référence à l'OHADA","Entreprise individuelle : établissement, entreprenant","Sociétés : SARL, SA, GIE, coopérative","Avantages et inconvénients de chacune","« En supposant que… alors, du fait que… »","Choix : SARL pluripersonnelle, justifié","Conclusion"],"Corrigé complet : Chapitres 3 et 4, fichier 04, question 7."]]},
+mar:{nom:"Étude de marché",ch:"Chapitre 5",
+ c:[
+ ["m1","Étude de la demande","Étudier les acheteurs potentiels afin de mieux comprendre qui ils sont, ce qu'ils veulent et comment ils se comportent."],
+ ["m2","Étude de l'offre","Étudier les produits et services déjà disponibles sur le marché, ainsi que les acteurs qui les proposent."],
+ ["m3","Marché total","L'ensemble des clients potentiels."],
+ ["m4","Marché accessible","Les clients que l'entreprise peut réellement atteindre compte tenu de ses ressources."],
+ ["m5","Marché cible","Le segment prioritaire sur lequel concentrer les efforts commerciaux."],
+ ["m6","Concurrents indirects","Ils répondent au même besoin par des solutions alternatives ou substituables."],
+ ["m7","Données primaires","Des informations collectées spécifiquement pour les besoins de l'étude."],
+ ["m8","Données secondaires","Des informations déjà existantes, produites par des tiers à d'autres fins."],
+ ["m9","Prix","L'expression monétaire de la valeur d'un bien ou service.",1],
+ ["m10","Circuit de distribution","L'ensemble des intervenants qui prennent en charge les activités de distribution.",1],
+ ["m11","Proposition de valeur unique","Ce qui distingue l'entreprise de la concurrence aux yeux du client."]],
+ q:[
+ ["mq1","Les trois axes d'une étude de marché sont :","la demande, l'offre et l'environnement",["le prix, la place et le logo","l'idée, le capital et le notaire","le passé, le présent et le futur"],"Astuce : D-O-E."],
+ ["mq2","Les 4 P du marketing sont :","produit, prix, place, promotion",["projet, plan, permis, paiement","personnel, patron, production, profit","public, privé, primaire, pays"],""],
+ ["mq3","Laquelle est une méthode de collecte de données primaires ?","L'entretien individuel",["La lecture d'une revue","La consultation d'internet","Les statistiques publiques"],"Les trois autres donnent des données déjà existantes."],
+ ["mq4","Pour un vendeur de BTC, le fabricant de parpaings est :","un concurrent indirect",["un concurrent direct","un fournisseur","un sous-traitant"],"Même besoin (monter un mur), autre solution."],
+ ["mq5","Votre prix doit être :","assez bas pour attirer les clients et assez élevé pour faire un profit",["toujours le plus bas","égal à vos coûts","fixé par les influenceurs"],""],
+ ["mq6","Un « bon produit » recouvre deux idées :","la qualité du produit et l'avantage du produit",["la couleur et le poids","le prix et la publicité","la taille et l'emballage"],"La qualité est toujours nécessaire, l'avantage n'est pas toujours indispensable."],
+ ["mq7","Le point faible des données secondaires :","elles peuvent être moins précises ou moins récentes",["elles coûtent toujours plus cher","elles sont interdites","elles demandent un questionnaire"],"Leur avantage : elles sont moins coûteuses."]],
+ t:[["mt1","Les trois marchés","Le marché [total] est l'ensemble des clients potentiels. Le marché [accessible] regroupe ceux que l'entreprise peut réellement atteindre. Le marché [cible] est le segment prioritaire."]],
+ o:[
+ ["mo1","L'étude de la demande, dans l'ordre du cours",["Le profil des clients","Les besoins et attentes","Le comportement d'achat","La taille du marché"]],
+ ["mo2","Du plus grand marché au plus petit",["Marché total","Marché accessible","Marché cible"]]],
+ s:[
+ {titre:"Demande, offre ou environnement ?",cat:["Demande","Offre","Environnement"],l:[
+ ["ms1","Le niveau de revenus des clients","Demande"],
+ ["ms2","Les faiblesses des concurrents","Offre"],
+ ["ms3","L'inflation","Environnement","C'est un facteur économique."],
+ ["ms4","La fréquence des achats","Demande"],
+ ["ms5","Les normes de sécurité","Environnement","C'est un facteur juridique."],
+ ["ms6","Les produits déjà vendus dans la zone","Offre"]]},
+ {titre:"Quel P du marketing ?",cat:["Produit","Prix","Place","Promotion"],l:[
+ ["ms7","Vendre les blocs directement sur le chantier","Place"],
+ ["ms8","Montrer un mur de démonstration sur les réseaux","Promotion"],
+ ["ms9","Proposer plusieurs modèles de blocs","Produit"],
+ ["ms10","Fixer un montant supérieur aux coûts","Prix"]]}],
+ r:[["mr1","Réalisez l'étude de marché d'une entreprise de blocs de terre comprimée (BTC).",["Introduction avec la définition de l'étude de marché","Collecte : données primaires et secondaires","Demande : profil, besoins, comportement, taille","Offre : concurrents directs et indirects, forces et faiblesses","Environnement : économique, socioculturel, technologique, juridique","Les 4 P","Hypothèses annoncées, aucun chiffre inventé présenté comme réel","Conclusion"],"Corrigé complet : Chapitre 5, fichier 04."]]},
+deb:{nom:"Entrepreneuriat",ch:"Chapitres 1 et 2",
+ c:[
+ ["d1","Entrepreneuriat (référentiel de formation)","L'initiative d'une personne, qui saisit une opportunité en prenant des risques calculés, qui mobilise et gère des ressources pour créer, implanter et développer une entreprise.",1],
+ ["d2","Entrepreneur (OIT)","Une personne qui a la capacité de repérer et d'évaluer les opportunités d'affaires, de mobiliser les ressources nécessaires, d'assumer les risques indispensables et d'entreprendre les actions appropriées pour assurer le succès de son activité.",1],
+ ["d3","Entreprenant (OHADA)","Un entrepreneur individuel, personne physique qui, sur simple déclaration prévue dans l'Acte uniforme de l'OHADA, exerce une activité professionnelle civile, commerciale, artisanale ou agricole.",1],
+ ["d4","Leadership","Capacité d'une personne à influencer positivement, à guider et à mobiliser les autres autour d'une vision ou d'un objectif commun."],
+ ["d5","Innovation","Chercher à améliorer constamment l'existant ; nouveauté ou amélioration significative."],
+ ["d6","Risque","Possibilité de survenance d'un événement indésirable, probabilité d'un péril ou d'un aléa."],
+ ["d7","Auto-emploi","Situation où une personne exerce une activité professionnelle pour son propre compte."],
+ ["d8","Mythe","Idée reçue qui nourrit des illusions ou décourage les jeunes à se lancer."]],
+ q:[],
+ t:[["dt1","Entrepreneuriat (référentiel)","L'[initiative] d'une personne, qui saisit une [opportunité] en prenant des risques [calculés], qui [mobilise] et gère des [ressources] pour [créer], implanter et [développer] une entreprise."]],
+ o:[],
+ s:[{titre:"Qualité propre ou transversale ?",cat:["Qualité propre","Qualité transversale"],l:[
+ ["ds1","Initiative","Qualité propre"],
+ ["ds2","Leadership","Qualité transversale"],
+ ["ds3","Créativité","Qualité propre"],
+ ["ds4","Honnêteté et intégrité","Qualité transversale"],
+ ["ds5","Confiance en soi","Qualité propre"],
+ ["ds6","Persévérance et détermination","Qualité transversale"]]}],
+ r:[]}
+};
+// Explications ajoutées aux QCM venus des fichiers 05
+const EXPL = {
+"34-3.8":"Les trois étapes primaires : composantes, marché visé, description. Les autres réponses sont secondaires.",
+"34-3.9":"Le cours : « remodeler, si c'est possible, ou l'abandonner ».",
+"34-4.1":"Astuce : P-R-B (pertinente, réalisable, besoin).",
+"34-4.2":"Les 4 questions : quels produits, quels clients, quels besoins, quels « plus ».",
+"34-4.3":"« Demande, offre, environnement » est le plan de l'étude de marché.",
+"34-4.4":"Astuce : infos, contraintes, réalisme.",
+"34-4.5":"Exprimé : le client le dit. Constaté : on le voit. Latent : il est caché.",
+"34-4.6":"Elle vient du bloc lui-même.",
+"34-4.7":"Elle vient des clients.",
+"34-4.8":"L'étude de marché vient plus tard.",
+"34-4.9":"C'est l'exemple du cours.",
+"34-4.10":"Les besoins, eux, sont en nombre limité.",
+"34-3.2":"L'idée reste abstraite tant qu'elle n'est pas reliée à un besoin réel.",
+"34-3.3":"Le pourquoi, le comment et le combien.",
+"34-1.6":"Moins de 10 personnes et au plus 30 millions.",
+"34-1.7":"Moins de 50 personnes, entre 30 et 150 millions."
+};
+
+const PLUS = {"ent": [["34-1.1", "La définition de l'entreprise donnée en premier par le cours vient :", "du code des investissements du Bénin", ["de l'OIT", "du Petit Robert", "du référentiel de formation de l'entrepreneur"], ""], ["34-1.2", "Les deux phases de l'activité de l'entreprise sont :", "l'activité productive et la répartition des richesses", ["l'achat et le transport", "l'idée et l'opportunité", "le recrutement et la formation"], ""], ["34-1.3", "Laquelle n'est PAS une catégorie d'intrants ?", "la publicité faite par les concurrents", ["le travail", "le capital technique", "les consommations intermédiaires"], ""], ["34-1.4", "Sur un chantier, le ciment et le fer sont :", "des consommations intermédiaires", ["du capital technique", "du travail", "des finalités"], ""], ["34-1.5", "Une entreprise qui transforme des matières premières en produits finis appartient au secteur :", "secondaire", ["primaire", "tertiaire", "public"], ""], ["34-1.6", "Une entreprise emploie 8 personnes en permanence et réalise 25 millions de FCFA de chiffre d'affaires HT. C'est :", "une micro-entreprise", ["une petite entreprise", "une moyenne entreprise", "une grande entreprise"], ""], ["34-1.7", "Une entreprise emploie 30 personnes en permanence et réalise 120 millions de FCFA. C'est :", "une petite entreprise", ["une micro-entreprise", "une moyenne entreprise", "une grande entreprise"], ""], ["34-1.8", "Le chiffre d'affaires maximum d'une moyenne entreprise est de :", "2 milliards de FCFA", ["30 millions de FCFA", "150 millions de FCFA", "10 milliards de FCFA"], ""], ["34-2.1", "Les facteurs démographiques, culturels, juridiques, économiques et technologiques forment :", "le macro-environnement", ["le micro-environnement", "les finalités", "les fonctions"], ""], ["34-2.2", "Lesquels appartiennent au micro-environnement ?", "les clients, les fournisseurs, les sous-traitants et les concurrents", ["les lois et la culture", "la population et la technologie", "les salariés et la direction"], ""], ["34-2.3", "Les trois finalités de l'entreprise sont :", "économiques, humaines et sociales", ["primaires, secondaires et tertiaires", "publiques, privées et mixtes", "techniques, fiscales et commerciales"], ""], ["34-2.4", "Laquelle fait partie des 6 fonctions citées par le cours ?", "la fonction logistique", ["la fonction politique", "la fonction culturelle", "la fonction démographique"], ""], ["34-2.5", "Dans l'établissement (entreprise individuelle), la responsabilité est :", "illimitée : les biens propres sont engagés", ["limitée aux apports", "supportée par l'État", "supportée par les clients"], ""], ["34-2.6", "Au Bénin, le capital social de la SARL est :", "fixé librement", ["d'au moins 10 millions de FCFA", "d'au moins 100 millions de FCFA", "interdit"], ""], ["34-2.7", "Le capital minimum d'une SA est de :", "10 millions de FCFA, dont le quart libéré immédiatement", ["5 000 FCFA", "1 million de FCFA", "30 millions de FCFA"], ""], ["34-2.8", "Le groupement qui peut être constitué sans capital est :", "le GIE", ["la SA", "la micro-entreprise", "la franchise"], ""], ["34-2.9", "Au Bénin, les sociétés coopératives sont enregistrées :", "à la direction départementale de l'agriculture, de l'élevage et de la pêche", ["au guichet unique de formalisation des entreprises", "à la mairie", "dans un incubateur"], ""]], "idee": [["34-3.1", "« Une représentation mentale d'un produit, d'un service ou d'une activité économique qui pourrait créer de la valeur » définit :", "l'idée d'entrepreneuriat", ["l'opportunité d'entrepreneuriat", "l'innovation croisée", "l'étude de marché"], ""], ["34-3.2", "La différence entre une idée et une opportunité se situe dans :", "la création de valeur", ["la taille de l'entreprise", "la forme juridique", "le nombre d'associés"], ""], ["34-3.3", "Les 3 conditions pour qu'une idée devienne une opportunité :", "créer de la valeur, être faisable, être rentable", ["être nouvelle, être chère, être secrète", "avoir un capital, un réseau, un diplôme", "être publique, être sociale, être légale"], ""], ["34-3.4", "Recenser les défauts d'un produit, les classer et chercher des solutions, c'est :", "la défectuologie", ["la franchise", "l'essaimage", "la veille technologique"], ""], ["34-3.5", "Laquelle est une source secondaire d'idées ?", "l'étude des concurrents et des tendances du marché", ["l'observation des clients", "l'observation de la vie quotidienne", "l'observation de la vie professionnelle"], ""], ["34-3.6", "Les 3 types d'idées d'entreprise du cours :", "reprise d'entreprise, franchise, innovation", ["ex-nihilo, coopératif, social", "SARL, SA, GIE", "micro, petite, moyenne"], ""], ["34-3.7", "Réduire les pertes de béton grâce à une nouvelle façon de couler est une innovation :", "de procédé", ["de produit", "sociale", "juridique"], ""]], "val": [["34-3.8", "Laquelle est une étape PRIMAIRE de la validation de l'idée ?", "délimiter le marché visé a priori", ["analyser les contraintes", "vérifier le réalisme", "collecter les informations essentielles"], ""], ["34-3.9", "Si la synthèse montre que le projet n'est pas réaliste, il faut :", "le remodeler si possible, ou l'abandonner", ["le lancer quand même", "changer de banque", "attendre une subvention"], ""], ["34-4.1", "La validation de l'idée consiste à vérifier si l'idée est :", "pertinente, réalisable et capable de répondre à un véritable besoin", ["nouvelle, secrète et chère", "légale, sociale et fiscale", "connue, copiée et vendue"], ""], ["34-4.2", "Quelle question ne sert PAS à préciser l'idée ?", "Quel sera le montant exact de nos impôts ?", ["Quels services ou produits ?", "Pour quels profils de clients ?", "Pour desservir quels besoins ?"], ""], ["34-4.3", "Les 3 étapes primaires, dans l'ordre du cours :", "déterminer les composantes, délimiter le marché visé, décrire l'activité", ["collecter, analyser, vérifier", "demande, offre, environnement", "produit, prix, place"], ""], ["34-4.4", "Les 3 étapes secondaires, dans l'ordre du cours :", "collecter les informations, analyser les contraintes, vérifier le réalisme", ["décrire, délimiter, déterminer", "embaucher, produire, vendre", "observer, copier, adapter"], ""], ["34-4.5", "Les clients n'ont pas conscience du besoin et n'en parlent pas. Ce besoin est :", "latent", ["exprimé", "constaté", "rentable"], ""], ["34-4.6", "« Les blocs de terre craignent l'eau. » C'est une contrainte :", "propre à la nature du produit", ["liée au marché", "de réglementation", "de direction"], ""], ["34-4.7", "« Les clients préfèrent le parpaing par habitude. » C'est une contrainte :", "liée au marché", ["de réglementation", "propre à la nature du produit", "de financement public"], ""], ["34-4.8", "Pendant la validation, la collecte d'informations :", "exploite quelques renseignements, sans être une véritable étude de marché", ["remplace l'étude de marché", "se fait après la création de l'entreprise", "est interdite aux professionnels"], ""], ["34-4.9", "« Je dépends d'un seul sous-traitant. » Dans le tableau du réalisme, c'est :", "un point faible", ["un atout", "une opportunité", "une conclusion"], ""], ["34-4.10", "Par rapport au besoin, le désir est :", "en nombre illimité et influençable", ["en nombre limité", "toujours vital", "identique chez tous"], ""]], "deb": [["12-1.1", "La définition de l'entrepreneuriat exigée par le prof vient :", "du référentiel de formation de l'entrepreneur", ["de l'OHADA", "de l'OIT", "du Petit Robert"], ""], ["12-1.2", "Selon l'OIT, l'entrepreneuriat est :", "l'attitude et la capacité d'innover et de prendre des initiatives", ["un état d'esprit qui combine attitude positive et détermination", "la direction d'une entreprise pour son propre compte", "l'initiative d'une personne qui saisit une opportunité…"], ""], ["12-1.3", "« Toute personne qui dirige une entreprise pour son propre compte et met en œuvre les divers facteurs de production » est la définition de l'entrepreneur selon :", "le Petit Robert", ["le référentiel", "l'OHADA", "l'OIT"], ""], ["12-1.4", "Les 3 éléments essentiels de l'entrepreneuriat sont :", "initiative, innovation, prise de risques calculés", ["leadership, rigueur, persévérance", "capital, réseau, idée", "motivation, compétence, ressources"], ""], ["12-1.5", "L'entreprenariat est :", "un terme plus large, un état d'esprit (attitude positive + détermination à réussir)", ["un statut juridique OHADA", "un terme plus restreint que l'entrepreneuriat", "un synonyme exact d'entrepreneuriat"], ""], ["12-1.6", "L'innovation consiste à :", "améliorer constamment l'existant", ["faire une découverte scientifique", "inventer toujours une technologie entièrement nouvelle", "ne changer que les produits"], ""], ["12-1.7", "L'incubateur prépare les jeunes entrepreneurs surtout :", "moralement et psychologiquement", ["juridiquement", "financièrement", "techniquement"], ""], ["12-1.8", "Le leadership est la capacité à :", "influencer positivement, guider et mobiliser les autres autour d'une vision commune", ["posséder une entreprise", "prendre des risques", "diriger seul sans consulter"], ""], ["12-2.1", "L'entreprenant est forcément :", "une personne physique", ["une société", "une personne morale", "une coopérative"], ""], ["12-2.2", "Pour devenir entreprenant, il faut :", "une simple déclaration prévue par l'Acte uniforme OHADA", ["un diplôme d'ingénieur", "un capital minimum", "l'accord d'une banque"], ""], ["12-2.3", "L'entreprenant conserve son statut si son chiffre d'affaires ne dépasse pas les seuils pendant :", "2 exercices successifs", ["1 exercice", "3 exercices", "5 ans"], ""], ["12-2.4", "S'il dépasse les seuils 2 années consécutives, il applique les obligations de l'entrepreneur individuel :", "dès le 1er jour de l'année suivante, avant la fin du 1er trimestre", ["jamais", "au bout de 5 ans", "immédiatement"], ""], ["12-2.5", "Le livre de l'entreprenant doit être conservé au moins :", "5 ans", ["1 an", "2 ans", "10 ans"], ""], ["12-2.6", "L'entreprenant, par rapport à l'entrepreneur, est :", "un statut juridique OHADA", ["une forme de société", "un diplôme", "une notion économique"], ""], ["12-3.1", "« Ex-nihilo » signifie :", "à partir de rien", ["en groupe", "par héritage", "avec l'aide de l'État"], ""], ["12-3.2", "La forme la plus populaire chez les jeunes porteurs de projet :", "l'ex-nihilo", ["l'essaimage", "la franchise", "la reprise"], ""], ["12-3.3", "Le type où l'incertitude et le risque sont les plus faibles, d'après le cours :", "la reprise d'entreprise", ["l'ex-nihilo", "l'entrepreneuriat social", "l'entrepreneuriat coopératif"], ""], ["12-3.4", "La franchise permet surtout :", "de créer sans idée innovante, avec un accompagnement payant", ["de créer sans payer", "d'être totalement libre", "d'aider ses employés"], ""], ["12-3.5", "L'essaimage, c'est quand :", "un employeur aide ses employés qui veulent entreprendre", ["on poursuit une finalité sociale", "on rachète une entreprise", "un groupe crée une entreprise démocratiquement"], ""], ["12-3.6", "L'essaimage « à froid », c'est quand :", "un employé porte un nouveau projet d'entreprise", ["on externalise une activité", "l'entreprise se restructure", "on ferme l'entreprise"], ""], ["12-3.7", "Dans une coopérative :", "chaque membre a des droits égaux et les décisions sont démocratiques", ["le franchiseur décide", "le fondateur décide seul", "les bénéfices vont à l'État"], ""], ["12-3.8", "Les 4 types principaux à citer en premier :", "ex-nihilo, reprise, franchise, essaimage", ["salarié, indépendant, sous-employé, entreprenant", "initiative, innovation, risque, confiance", "social, coopératif, franchise, reprise"], ""], ["12-4.1", "Les 3 principales qualités de l'entrepreneur :", "initiative, créativité, goût du risque calculé", ["confiance, persévérance, intégrité", "leadership, rigueur, honnêteté", "richesse, réseau, idée"], ""], ["12-4.2", "La 4e qualité propre est :", "la confiance en soi", ["la rigueur", "le leadership", "l'honnêteté"], ""], ["12-4.3", "Laquelle n'est PAS une qualité transversale ?", "l'esprit d'initiative", ["la persévérance", "le leadership", "l'honnêteté"], ""], ["12-4.4", "« Passer de l'observation à l'action » décrit :", "l'esprit d'initiative", ["la confiance en soi", "la rigueur", "la créativité"], ""], ["12-4.5", "Analyser coûts, délais et capacités financières avant de soumissionner illustre :", "le goût du risque calculé", ["le leadership", "la créativité", "l'honnêteté"], ""], ["12-4.6", "La confiance en soi ne doit pas être confondue avec :", "la surestimation de ses capacités", ["la rigueur", "la persévérance", "le leadership"], ""], ["12-4.7", "Ne pas falsifier les résultats d'essais ni cacher les malfaçons relève de :", "l'honnêteté et l'intégrité", ["la rigueur", "la créativité", "la persévérance"], ""], ["12-5.1", "Combien de responsabilités de l'entrepreneur le cours cite-t-il ?", "5", ["3", "4", "6"], ""], ["12-5.2", "Fournir des EPI aux ouvriers relève de la responsabilité :", "envers les employés", ["juridique", "technique", "économique"], ""], ["12-5.3", "Respecter les exigences de qualification, d'autorisation et d'accès à la commande publique relève de la responsabilité :", "juridique et administrative", ["financière", "technique", "envers les employés"], ""], ["12-5.4", "Le 1er obstacle cité par le cours :", "la mobilisation des ressources financières", ["la peur de l'échec", "les obligations fiscales", "l'accès aux marchés"], ""], ["12-5.5", "La hausse imprévue du prix du ciment ou du fer illustre :", "la peur de l'échec et les risques économiques", ["l'accès aux marchés", "un mythe", "une responsabilité technique"], ""], ["12-5.6", "Le mythe le plus répandu selon le cours :", "il faut être riche pour entreprendre", ["une bonne idée suffit", "entreprendre, c'est travailler moins", "on réussit du premier coup"], ""], ["12-5.7", "Réalité opposée au mythe « une bonne idée suffit » :", "le succès repose sur l'exécution rigoureuse du projet", ["il faut un réseau", "l'échec est formateur", "il faut un capital"], ""], ["12-5.8", "Les 2 conditions d'une décision entrepreneuriale éclairée :", "évaluer ses motivations et capacités + mesurer les risques", ["avoir de l'argent et un réseau", "avoir un diplôme et de l'expérience", "trouver un franchiseur et une banque"], ""], ["12-6.1", "Selon le cours, l'entrepreneuriat est :", "une voie complémentaire d'insertion, mais pas une solution systématique au chômage", ["réservé aux riches", "la solution systématique au chômage", "un moyen facile de gagner de l'argent"], ""], ["12-6.2", "Exercer une activité professionnelle pour son propre compte, c'est :", "l'auto-emploi", ["le sous-emploi", "l'essaimage", "la franchise"], ""], ["12-6.3", "Exemple d'auto-emploi en BTP donné par le cours :", "le diagnostic technique des bâtiments ou les métrés", ["diriger une multinationale", "travailler à la mairie", "acheter une franchise"], ""], ["12-6.4", "Les avantages « classiques » de l'entrepreneuriat :", "développement personnel et professionnel + liberté de décision et d'organisation", ["création de richesse et innovation", "impôts et taxes", "routes et logements"], ""], ["12-6.5", "Laquelle est une motivation EXTERNE ?", "la volonté de résoudre un problème ou de satisfaire un besoin", ["la recherche de revenus", "la passion", "l'autonomie"], ""], ["12-7.1", "Pour une question de définition, la 1re phrase est :", "« L'entrepreneuriat a connu une variété de définitions… »", ["« En conclusion… »", "« L'entrepreneuriat, c'est… »", "« Je pense que… »"], ""], ["12-7.2", "Pour une question de réflexion sur les mythes, on commence par :", "« Cette question soumise à notre réflexion soulève le problème des mythes de l'entrepreneuriat. »", ["« Les mythes sont faux. »", "« Il faut être riche. »", "« Séna a tort. »"], ""], ["12-7.3", "Pour choisir un type d'entrepreneuriat, l'ordre correct est :", "citer tous les types puis avantages et inconvénients puis hypothèse puis choix", ["choix puis citer les types", "hypothèse puis choix", "choisir puis justifier"], ""], ["12-7.4", "Pour « relever la différence entre entrepreneur et entreprenant » :", "définir l'entrepreneur, définir l'entreprenant, puis la différence", ["donner directement la différence", "citer les types", "définir seulement l'entreprenant"], ""], ["12-7.5", "Dans une question « discutez », il faut :", "dire ce qui est vrai, ce qui est faux, puis conclure de façon nuancée", ["répondre oui ou non", "réciter le cours", "donner son avis seulement"], ""]]};
+
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const mel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+// accepte une seule faute de frappe dans un mot long
+const proche=(a,b)=>{if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+
+const IT=[];
+for(const m in DATA){
+ const d=DATA[m],a=(id,t,x)=>IT.push({id,t,m,...x});
+ for(const c of d.c)a(c[0],"carte",{q:c[1],r:c[2],mot:c[3]});
+ for(const q of [...d.q,...(PLUS[m]||[])])a(q[0],"qcm",{q:q[1],r:q[2],f:q[3],x:q[4]||EXPL[q[0]]||""});
+ for(const t of d.t)a(t[0],"trou",{q:t[1],r:t[2]});
+ for(const o of d.o)a(o[0],"ordre",{q:o[1],l:o[2]});
+ for(const g of d.s)for(const s of g.l)a(s[0],"tri",{g:g.titre,cat:g.cat,q:s[1],r:s[2],x:s[3]||""});
+ for(const r of d.r)a(r[0],"redac",{q:r[1],l:r[2],x:r[3]});
+}
+
+const CLE="gc5-mur-v1";let S={n:{},m:"val",best:0,txt:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||"{}"))}catch(e){}
+if(!DATA[S.m])S.m="val";
+const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+const su=i=>S.n[i.id]===1,rate=i=>S.n[i.id]===0,du=m=>IT.filter(i=>i.m===m);
+const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
+const NOM={carte:"Définition",qcm:"Quiz",trou:"Texte à trous",ordre:"Touche les éléments dans le bon ordre",tri:"Trie",redac:"Rédaction"};
+
+let neuf=null;
+function mur(){
+ const l=du(S.m),n=l.filter(su).length,P=7;let k=0,h=[];
+ for(let g=0;k<l.length;g++){
+  let c="";for(let j=0;j<P;j++,k++)c+=k>=l.length?'<i class="b v"></i>':`<i class="b${k<n?" on":""}${neuf!==null&&k<n&&k>=neuf?" new":""}"></i>`;
+  const d='<i class="b h v"></i>';h.unshift(`<div class="rg">${g%2?d+c:c+d}</div>`);
+ }
+ neuf=null;$("#mur").innerHTML=h.join("");$("#mur").setAttribute("aria-label",`Mur : ${n} briques posées sur ${l.length}`);
+ const nom=DATA[S.m].nom;
+ $("#etat").textContent=n===0?`Chaque notion sue pose une brique. Le mur « ${nom} » en compte ${l.length}.`:n===l.length?`Mur terminé : les ${n} briques sont posées. Passe au thème suivant.`:`${n} brique${n>1?"s":""} sur ${l.length} pour « ${nom} ». Une erreur retire la brique.`;
+}
+function accueil(){
+ $("#jeu").hidden=true;$("#acc").hidden=false;mur();
+ $("#tabs").innerHTML=Object.keys(DATA).map(m=>{const l=du(m);return`<button data-m="${m}" aria-pressed="${m===S.m}"><span>${E(DATA[m].nom)}</span><small>${E(DATA[m].ch)} : ${Math.round(l.filter(su).length/l.length*100)} %</small></button>`}).join("");
+ const l=du(S.m),e=IT.filter(rate).length;
+ $("#modes").innerHTML=MODES.map(([k,t,d])=>{
+  const n=k==="err"?e:k==="seance"||k==="chrono"?1:l.filter(i=>i.t===k).length;
+  const s=k==="err"?(e?"Tous thèmes réunis":"Aucune erreur à reprendre"):k==="chrono"&&S.best?`Ton record : ${S.best} points`:n?d:"Pas d'exercice pour ce thème";
+  return`<button data-k="${k}"${n?"":" disabled"}><b>${t}${k==="err"&&e?` (${e})`:""}</b><span>${s}</span></button>`}).join("");
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.m=b.dataset.m;sauve();const x=$("#tabs").scrollLeft;accueil();$("#tabs").scrollLeft=x;$(`#tabs [data-m=${S.m}]`).focus()};
+$("#modes").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)lance(b.dataset.k)};
+$("#go").onclick=()=>lance("seance");$("#quit").onclick=()=>fin(true);
+let razOk=0;
+$("#raz").onclick=()=>{
+ if(!razOk){razOk=setTimeout(()=>{razOk=0;$("#raz").textContent="Effacer ma progression"},4000);$("#raz").textContent="Toucher encore pour tout effacer";return}
+ clearTimeout(razOk);razOk=0;$("#raz").textContent="Effacer ma progression";S={n:{},m:S.m,best:0,txt:{}};sauve();accueil();
+};
+
+let file=[],pos=0,bons=0,faits=0,mode="",debut=0,tic=null,touche=null;
+function lance(k){
+ mode=k;pos=bons=faits=0;touche=null;debut=du(S.m).filter(su).length;
+ const l=du(S.m),poids=x=>mel(x).sort((a,b)=>(S.n[a.id]??.5)-(S.n[b.id]??.5));
+ if(k==="chrono")return chrono();
+ if(k==="err")file=mel(IT.filter(rate)).slice(0,15);
+ else if(k==="seance"){
+  const t={carte:2,trou:1,qcm:3,ordre:1,tri:3};file=[];
+  for(const x in t)file.push(...poids(l.filter(i=>i.t===x)).slice(0,t[x]));
+  const reste=poids(l.filter(i=>i.t!=="redac"&&!file.includes(i)));
+  while(file.length<10&&reste.length)file.push(reste.shift());
+  file.sort((a,b)=>(a.t!=="carte")-(b.t!=="carte"));
+ }else file=poids(l.filter(i=>i.t===k)).slice(0,k==="redac"?1:12);
+ ecran();montre();
+}
+function ecran(){$("#acc").hidden=true;$("#jeu").hidden=false;scrollTo(0,0)}
+function barre(){$("#bar").firstElementChild.style.width=(file.length?pos/file.length*100:0)+"%";$("#sc").textContent=mode==="chrono"?`${bons} pts`:`${pos+1} / ${file.length}`}
+function note(i,ok){faits++;if(ok)bons++;S.n[i.id]=ok?1:0;sauve()}
+function avance(){pos++;touche=null;pos<file.length?montre():fin()}
+function suite(h){$("#q").insertAdjacentHTML("beforeend",h+'<button class="p" id="nx">Continuer</button>');const b=$("#nx");b.onclick=avance;b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"})}
+const avis=(ok,t)=>`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"Brique posée":"À revoir"}</b>${t?`<p>${t}</p>`:""}</div>`;
+function montre(){const i=file[pos];barre();scrollTo(0,0);VUE[i.t](i,$("#q"),`<p class="typ">${i.t==="tri"?E(i.g):NOM[i.t]}</p>`)}
+function choix(i,q,tete,op,cls){
+ q.innerHTML=`${tete}<h2>${E(i.q)}</h2><div class="ch ${cls}">${op.map(o=>`<button>${E(o)}</button>`).join("")}</div>`;
+ const bs=[...q.querySelectorAll(".ch button")];
+ bs.forEach((b,k)=>b.onclick=()=>{const ok=op[k]===i.r;touche=null;bs.forEach((c,j)=>{c.disabled=true;if(op[j]===i.r)c.classList.add("ok")});if(!ok)b.classList.add("ko");note(i,ok);suite(avis(ok,(ok?"":`Réponse : ${E(i.r)}. `)+E(i.x)))});
+ touche=k=>bs[k]&&bs[k].click();
+}
+const VUE={
+ qcm:(i,q,t)=>choix(i,q,t,mel([i.r,...i.f]),""),
+ tri:(i,q,t)=>choix(i,q,t,i.cat,"cat"),
+ carte(i,q,t){
+  q.innerHTML=`${t}<h2>${E(i.q)}</h2><div class="def">Dis la définition à voix haute ou écris-la sur une feuille.</div><button class="p" id="rt">Voir la définition</button>`;
+  $("#rt").onclick=()=>{q.querySelector(".def").textContent=i.r;$("#rt").remove();
+   q.insertAdjacentHTML("beforeend",`${i.mot?"<p>À savoir <b>mot pour mot</b>. Sois sévère avec toi-même.</p>":""}<div class="row"><button id="non">À revoir</button><button class="p" id="oui">Je la savais</button></div>`);
+   $("#non").onclick=()=>{note(i,false);avance()};$("#oui").onclick=()=>{note(i,true);avance()}};
+ },
+ trou(i,q,t){
+  const m=[],h=E(i.r).replace(/\[(.+?)\]/g,(_,x)=>{const k=m.push(x);return`<input id="t${k}" aria-label="Mot ${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`});
+  const mots=[...i.r.matchAll(/\[(.+?)\]/g)].map(x=>x[1]);
+  q.innerHTML=`${t}<h2>${E(i.q)}</h2><form><p class="trou">${h}</p><button class="p">Vérifier</button></form>`;
+  const f=q.querySelector("form"),ins=[...f.querySelectorAll("input")];ins[0].focus({preventScroll:true});
+  f.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches("input")){const n=ins[ins.indexOf(e.target)+1];if(n){e.preventDefault();n.focus()}}};
+  f.onsubmit=e=>{e.preventDefault();let nb=0;
+   ins.forEach((x,k)=>{const ok=proche(norm(x.value),norm(mots[k]));x.disabled=true;x.classList.add(ok?"ok":"ko");if(ok)nb++;if(norm(x.value)!==norm(mots[k]))x.insertAdjacentHTML("afterend",` <em>${E(mots[k])}</em>`)});
+   f.querySelector("button").remove();const ok=nb===mots.length;note(i,ok);suite(avis(ok,ok?"Tous les mots sont bons.":`${nb} sur ${mots.length}. Relis la définition entière à voix haute.`))};
+ },
+ ordre(i,q,t){
+  let k=0,err=0;q.innerHTML=`${t}<h2>${E(i.q)}</h2><ol class="ord"></ol><div class="ch">${mel(i.l).map(o=>`<button>${E(o)}</button>`).join("")}</div>`;
+  q.querySelector(".ch").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.textContent!==i.l[k]){err++;b.classList.add("ko");return}
+   k++;q.querySelector(".ord").insertAdjacentHTML("beforeend",`<li>${E(b.textContent)}</li>`);b.remove();q.querySelectorAll(".ko").forEach(x=>x.classList.remove("ko"));
+   if(k===i.l.length){q.querySelector(".ch").remove();note(i,!err);suite(avis(!err,err?`${err} erreur${err>1?"s":""}. Récite la liste avant de continuer.`:"Aucune erreur."))}};
+ },
+ redac(i,q,t){
+  q.innerHTML=`${t}<h2>${E(i.q)}</h2><p>Écris ta copie sans ouvrir le corrigé. Commence par poser le problème.</p><textarea id="cp" aria-label="Ta copie"></textarea><button class="p" id="gr">J'ai fini, voir la grille</button>`;
+  $("#cp").value=S.txt[i.id]||"";$("#cp").oninput=e=>{S.txt[i.id]=e.target.value;sauve()};
+  $("#gr").onclick=()=>{$("#gr").remove();
+   q.insertAdjacentHTML("beforeend",`<h2>Coche ce que ta copie contient vraiment</h2>${i.l.map((x,k)=>`<label class="k"><input type="checkbox" id="k${k}"><span>${E(x)}</span></label>`).join("")}<button class="p" id="nt">Noter</button>`);
+   $("#nt").onclick=()=>{const c=q.querySelectorAll("label input:checked").length,n=Math.round(c/i.l.length*20);$("#nt").remove();note(i,n>=16);suite(avis(n>=16,`Grille : ${c} point${c>1?"s":""} sur ${i.l.length}, soit environ ${n}/20 pour le contenu. ${E(i.x)}`))}};
+ }
+};
+function chrono(){
+ const l=du(S.m).filter(i=>i.t==="carte"),limite=Date.now()+60000;let c=null,vrai;
+ file=[];ecran();barre();
+ $("#q").innerHTML='<p class="typ">Contre la montre : la définition correspond-elle à la notion ?</p><div id="tps"><i></i></div><h2 id="cn"></h2><div class="def" id="cd"></div><div class="ch cat"><button id="vr">Vrai</button><button id="fx">Faux</button></div><p id="cr"></p>';
+ const prend=()=>{c=mel(l.filter(x=>x!==c))[0];vrai=Math.random()<.5;$("#cn").textContent=c.q;$("#cd").textContent=(vrai?c:mel(l.filter(x=>x!==c))[0]).r};
+ const rep=v=>{if(!tic)return;faits++;const ok=v===vrai;if(ok)bons++;else{bons=Math.max(0,bons-1);S.n[c.id]=0;sauve()}$("#cr").textContent=ok?"Juste, +1":`Raté, −1. « ${c.q} » : ${c.r}`;barre();prend()};
+ $("#vr").onclick=()=>rep(true);$("#fx").onclick=()=>rep(false);touche=k=>k<2&&rep(k===0);prend();
+ tic=setInterval(()=>{const r=limite-Date.now();$("#tps i").style.width=Math.max(0,r/600)+"%";if(r<=0)fin()},200);
+}
+function fin(quitte){
+ clearInterval(tic);tic=null;touche=null;const ch=mode==="chrono",n=du(S.m).filter(su).length;neuf=n>debut?debut:null;
+ if(quitte===true){accueil();return}
+ let rec="";if(ch&&bons>S.best){S.best=bons;sauve();rec=" Nouveau record."}
+ $("#bar").firstElementChild.style.width="100%";$("#sc").textContent="";
+ $("#q").innerHTML=`<p class="typ">Séance terminée</p><p class="grand">${ch?bons+" pts":bons+" / "+faits}</p><p>${ch?`${faits} réponse${faits>1?"s":""} en 60 secondes.${rec}`:bons===faits?"Aucune erreur.":`${faits-bons} à reprendre dans « Mes erreurs ».`}</p><div class="row"><button class="p" id="mr">Voir mon mur</button><button id="re">Recommencer</button></div>`;
+ $("#mr").onclick=()=>{accueil();scrollTo(0,0)};$("#re").onclick=()=>mode==="err"&&!IT.some(rate)?accueil():lance(mode);
+}
+addEventListener("keydown",e=>{if(touche&&!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(e.key))touche(+e.key-1)});
+accueil();
+}
+</script></body></html>
