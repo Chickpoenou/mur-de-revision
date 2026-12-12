@@ -42,8 +42,8 @@ textarea{width:100%;min-height:230px;padding:14px;border:2px solid var(--line);b
 <section id="ciel"><div class="w"><div id="txt"><h1>Monte ton mur de révision</h1><p id="etat"></p><button class="p" id="go">Commencer une séance</button></div><div id="mur" role="img"></div></div><div id="sol"></div></section>
 <div class="w"><nav id="tabs" aria-label="Choisir un thème"></nav><div id="modes"></div></div>
 <section id="plan"><div class="w"><h2>Le plan jusqu'à la composition</h2><ol>
-<li><h3>Samedi 12</h3><p>Validation de l'idée : définitions, textes à trous, tri. Puis lis le cas des BTC corrigé (fichier 04).</p></li>
-<li><h3>Dimanche 13</h3><p>Rédige la validation d'une idée sans aide. Ensuite l'entreprise, l'idée et l'opportunité, puis l'étude de marché.</p></li>
+<li><h3>Samedi 12</h3><p>Le cas BTC d'abord, jusqu'à savoir refaire la copie seul. Ensuite, les définitions de la validation de l'idée.</p></li>
+<li><h3>Dimanche 13</h3><p>Rédige la validation d'une autre idée sans aide. Ensuite l'entreprise, l'idée et l'opportunité, puis l'étude de marché.</p></li>
 <li><h3>Lundi 14, avant l'épreuve</h3><p>Seulement « Mes erreurs » et les définitions mot pour mot. Rien de nouveau.</p></li></ol></div></section>
 <footer class="w"><p>Questions préparées par Claude à partir du cours et des notes de classe. Les exemples BTP sont des ajouts. La progression reste sur cet appareil.</p><button id="raz">Effacer ma progression</button></footer>
 </main>
@@ -54,7 +54,40 @@ textarea{width:100%;min-height:230px;padding:14px;border:2px solid var(--line);b
 // c = cartes [id, notion, définition, 1 si mot pour mot] ; q = QCM [id, question, bonne réponse, [mauvaises], explication]
 // t = textes à trous ; o = remise en ordre ; s = tri [id, phrase, catégorie, explication] ; r = rédaction
 const DATA = {
-val:{nom:"Validation de l'idée",ch:"Chapitre 4, priorité",
+cas:{nom:"Le cas BTC, pas à pas",ch:"À maîtriser en premier",
+ c:[
+ ["c1","Phrase d'entrée de la copie","« Cette tâche soumise à notre réflexion pose le problème de la validation d'une idée d'entreprise. » Ensuite, tu définis la validation."],
+ ["c2","Services et biens du projet BTC","Production et vente de BTC ; livraison sur chantier ; formation de maçons ; production de plusieurs modèles de BTC."],
+ ["c3","Besoin auquel répondent les BTC","La fabrication et la commercialisation des BTC visent à répondre aux besoins des propriétaires de bâtiments, des entreprises de construction et des promoteurs immobiliers qui recherchent des matériaux de construction adaptés à leur projet.",1],
+ ["c4","Avantages des BTC (complément)","Terre locale ; bloc séché et non cuit, donc peu d'énergie ; température agréable à l'intérieur ; blocs réguliers qui limitent l'enduit."],
+ ["c5","Points forts du projet BTC","Formation en génie civil ; prototype (mur de démonstration, blocs testés) ; offre complète ; plusieurs modèles."],
+ ["c6","Cible pressentie, avec l'hypothèse","« En supposant que l'atelier s'installe près d'une zone où l'on construit beaucoup, alors, du fait que le transport coûte cher, la cible principale sera les particuliers qui construisent leur maison dans les environs. »"],
+ ["c7","Description précise de l'activité BTC","L'entreprise fabrique, à partir de terre locale, plusieurs modèles de blocs contrôlés ; elle les vend directement, les livre sur le chantier et forme les maçons à leur pose."],
+ ["c8","Conclusion de la copie","L'idée est pertinente (besoin constaté) et réalisable (terre locale, compétences). Elle paraît réaliste sous conditions : commencer petit, puis confirmer la rentabilité par l'étude de marché."]],
+ q:[
+ ["cq1","Par quoi commence ta copie ?","Une introduction : poser le problème et définir la validation",["Le tableau du réalisme","Le prix d'un bloc","Le choix de la SARL"],"Le professeur a écrit : « Faire une introduction »."],
+ ["cq2","Juste après l'introduction, la première question à traiter est :","Quels services ou biens produire ou commercialiser ?",["Combien d'impôts payer ?","Qui sera le directeur ?","Quel logo choisir ?"],"C'est la première question de son début de correction."],
+ ["cq3","Pourquoi dit-on que le besoin est constaté ?","L'étudiant l'a vu pendant plusieurs visites de chantiers",["Les clients ont signé un contrat","L'État l'a publié","Il l'a seulement imaginé"],"Reprends toujours les faits de l'énoncé."],
+ ["cq4","Que fait l'étudiant AVANT d'investir ses économies ?","Il vérifie que son projet est réalisable et rentable",["Il achète la presse","Il recrute dix maçons","Il loue un bureau"],"C'est la raison de sa visite chez toi, le consultant."],
+ ["cq5","Tu n'as aucun prix réel dans l'énoncé. Que fais-tu ?","J'écris « En supposant que… » et j'explique la démarche",["J'invente un prix et je le dis réel","J'abandonne la question","Je recopie l'énoncé"],"Une hypothèse annoncée est honnête et suit la méthode du prof."],
+ ["cq6","L'essai montre que la terre est mauvaise. Quelle conclusion ?","Remodeler l'idée si c'est possible, sinon l'abandonner",["Continuer sans rien changer","Cacher le résultat","Baisser le prix"],"C'est la dernière ligne du tableau du réalisme."]],
+ t:[["ct1","Le besoin (début de correction du prof)","La fabrication et la commercialisation des BTC visent à répondre aux besoins des [propriétaires] de bâtiments, des entreprises de [construction] et des [promoteurs] immobiliers qui recherchent des [matériaux] de construction [adaptés] à leur projet."],
+ ["ct2","L'introduction","Cette tâche soumise à notre [réflexion] pose le [problème] de la [validation] d'une idée d'entreprise. C'est le processus qui consiste à vérifier si une idée est [pertinente], [réalisable] et capable de répondre à un véritable [besoin]."]],
+ o:[["co1","Le plan complet de la copie BTC",["Introduction et définition de la validation","Services, besoin et points forts","Marché visé a priori","Description précise de l'activité","Informations essentielles à collecter","Contraintes du projet","Tableau du réalisme","Conclusion"]],
+ ["co2","Les composantes de l'idée BTC",["Les quatre services ou biens","Le besoin et l'utilité","Les points forts"]]],
+ s:[{titre:"Dans quelle partie de la copie BTC ?",cat:["Composantes","Marché visé","Contraintes","Tableau du réalisme"],l:[
+ ["cs1","Nous livrons les blocs sur le chantier","Composantes","C'est un service proposé."],
+ ["cs2","La cible principale est le particulier des environs","Marché visé"],
+ ["cs3","Le bloc est sensible à l'eau : il faut le stabiliser","Contraintes","Contrainte liée à la nature du produit."],
+ ["cs4","Atout : le besoin est constaté sur le terrain","Tableau du réalisme"],
+ ["cs5","Le prototype est un mur de démonstration","Composantes","C'est un point fort."],
+ ["cs6","La clientèle comprend aussi les promoteurs immobiliers","Marché visé"],
+ ["cs7","Une autorisation est nécessaire pour extraire la terre","Contraintes","Contrainte de réglementation."],
+ ["cs8","Menace : la concurrence du parpaing","Tableau du réalisme"]]}],
+ r:[["cr1","Cas BTC, étape 1 : rédige l'introduction et les services proposés.",["Phrase d'entrée : « Cette tâche soumise à notre réflexion pose le problème… »","Définition de la validation, mot pour mot","Annonce du plan : étapes primaires, puis secondaires","Les 4 services : production et vente, livraison, formation, plusieurs modèles"],"Corrigé : Chapitres 3 et 4, fichier 04, cas 2."],
+ ["cr2","Cas BTC, étape 2 : rédige le besoin, les points forts, le marché visé et la description.",["Les trois groupes de clients cités par le prof","Leurs difficultés et les avantages des BTC","Besoin constaté, justifié par les visites de chantiers","Au moins deux points forts","Cible avec « En supposant que… alors, du fait que… »","Description de l'activité en une ou deux phrases"],"Corrigé : Chapitres 3 et 4, fichier 04, cas 2."],
+ ["cr3","Cas BTC, étape 3 : rédige les étapes secondaires et la conclusion.",["Informations à collecter, sans faire une étude de marché","Avis d'un professionnel de la création d'entreprise","Contraintes : produit, marché, réglementation","Tableau : atouts, points faibles, menaces, opportunités","Conclusion : réaliste, sous quelles conditions","Suite : l'étude de marché pour confirmer la rentabilité"],"Corrigé : Chapitres 3 et 4, fichier 04, cas 2."]]},
+val:{nom:"Validation de l'idée",ch:"Chapitre 4",
  c:[
  ["v1","Validation de l'idée d'entreprise","Le processus qui consiste à vérifier si une idée d'entreprise est pertinente, réalisable et capable de répondre à un véritable besoin. Elle permet de savoir si l'idée mérite d'être transformée en un projet entrepreneurial.",1],
  ["v2","Étude de marché","Une démarche qui consiste à collecter et à analyser des informations sur le marché dans lequel on souhaite entreprendre.",1],
@@ -274,9 +307,9 @@ for(const m in DATA){
  for(const r of d.r)a(r[0],"redac",{q:r[1],l:r[2],x:r[3]});
 }
 
-const CLE="gc5-mur-v1";let S={n:{},m:"val",best:0,txt:{}};
+const CLE="gc5-mur-v1";let S={n:{},m:"cas",best:0,txt:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||"{}"))}catch(e){}
-if(!DATA[S.m])S.m="val";
+if(!DATA[S.m])S.m="cas";
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
 const su=i=>S.n[i.id]===1,rate=i=>S.n[i.id]===0,du=m=>IT.filter(i=>i.m===m);
 const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
@@ -323,7 +356,8 @@ function lance(k){
   const reste=poids(l.filter(i=>i.t!=="redac"&&!file.includes(i)));
   while(file.length<10&&reste.length)file.push(reste.shift());
   file.sort((a,b)=>(a.t!=="carte")-(b.t!=="carte"));
- }else file=poids(l.filter(i=>i.t===k)).slice(0,k==="redac"?1:12);
+ }else if(k==="redac"){file=l.filter(i=>i.t===k);const d=file.filter(i=>!su(i));file=[(d.length?d:file)[0]]}
+ else file=poids(l.filter(i=>i.t===k)).slice(0,12);
  ecran();montre();
 }
 function ecran(){$("#acc").hidden=true;$("#jeu").hidden=false;scrollTo(0,0)}
