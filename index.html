@@ -51,19 +51,19 @@ textarea{width:100%;min-height:230px;padding:14px;border:2px solid var(--line);b
 <script>
 {
 // Contenu du site. Les QCM des chapitres 1 à 4 sont ajoutés par construire.py à partir des fichiers 05.
-// c = cartes [id, notion, définition, 1 si mot pour mot] ; q = QCM [id, question, bonne réponse, [mauvaises], explication]
+// c = cartes [id, notion, définition, origine : 1 texte du cours, 2 correction du prof, 3 proposition de Claude, rien = résumé] ; q = QCM [id, question, bonne réponse, [mauvaises], explication]
 // t = textes à trous ; o = remise en ordre ; s = tri [id, phrase, catégorie, explication] ; r = rédaction
 const DATA = {
 cas:{nom:"Le cas BTC, pas à pas",ch:"À maîtriser en premier",
  c:[
- ["c1","Phrase d'entrée de la copie","« Cette tâche soumise à notre réflexion pose le problème de la validation d'une idée d'entreprise. » Ensuite, tu définis la validation."],
- ["c2","Services et biens du projet BTC","Production et vente de BTC ; livraison sur chantier ; formation de maçons ; production de plusieurs modèles de BTC."],
- ["c3","Besoin auquel répondent les BTC","La fabrication et la commercialisation des BTC visent à répondre aux besoins des propriétaires de bâtiments, des entreprises de construction et des promoteurs immobiliers qui recherchent des matériaux de construction adaptés à leur projet.",1],
- ["c4","Avantages des BTC (complément)","Terre locale ; bloc séché et non cuit, donc peu d'énergie ; température agréable à l'intérieur ; blocs réguliers qui limitent l'enduit."],
- ["c5","Points forts du projet BTC","Formation en génie civil ; prototype (mur de démonstration, blocs testés) ; offre complète ; plusieurs modèles."],
- ["c6","Cible pressentie, avec l'hypothèse","« En supposant que l'atelier s'installe près d'une zone où l'on construit beaucoup, alors, du fait que le transport coûte cher, la cible principale sera les particuliers qui construisent leur maison dans les environs. »"],
- ["c7","Description précise de l'activité BTC","L'entreprise fabrique, à partir de terre locale, plusieurs modèles de blocs contrôlés ; elle les vend directement, les livre sur le chantier et forme les maçons à leur pose."],
- ["c8","Conclusion de la copie","L'idée est pertinente (besoin constaté) et réalisable (terre locale, compétences). Elle paraît réaliste sous conditions : commencer petit, puis confirmer la rentabilité par l'étude de marché."]],
+ ["c1","Phrase d'entrée de la copie","« Cette tâche soumise à notre réflexion pose le problème de la validation d'une idée d'entreprise. » Ensuite, tu définis la validation.",3],
+ ["c2","Services et biens du projet BTC","Production et vente de BTC ; livraison sur chantier ; formation de maçons ; production de plusieurs modèles de BTC.",2],
+ ["c3","Besoin auquel répondent les BTC","La fabrication et la commercialisation des BTC visent à répondre aux besoins des propriétaires de bâtiments, des entreprises de construction et des promoteurs immobiliers qui recherchent des matériaux de construction adaptés à leur projet.",2],
+ ["c4","Avantages des BTC (complément)","Terre locale ; bloc séché et non cuit, donc peu d'énergie ; température agréable à l'intérieur ; blocs réguliers qui limitent l'enduit.",3],
+ ["c5","Points forts du projet BTC","Formation en génie civil ; prototype (mur de démonstration, blocs testés) ; offre complète ; plusieurs modèles.",3],
+ ["c6","Cible pressentie, avec l'hypothèse","« En supposant que l'atelier s'installe près d'une zone où l'on construit beaucoup, alors, du fait que le transport coûte cher, la cible principale sera les particuliers qui construisent leur maison dans les environs. »",3],
+ ["c7","Description précise de l'activité BTC","L'entreprise fabrique, à partir de terre locale, plusieurs modèles de blocs contrôlés ; elle les vend directement, les livre sur le chantier et forme les maçons à leur pose.",3],
+ ["c8","Conclusion de la copie","L'idée est pertinente (besoin constaté) et réalisable (terre locale, compétences). Elle paraît réaliste sous conditions : commencer petit, puis confirmer la rentabilité par l'étude de marché.",3]],
  q:[
  ["cq1","Par quoi commence ta copie ?","Une introduction : poser le problème et définir la validation",["Le tableau du réalisme","Le prix d'un bloc","Le choix de la SARL"],"Le professeur a écrit : « Faire une introduction »."],
  ["cq2","Juste après l'introduction, la première question à traiter est :","Quels services ou biens produire ou commercialiser ?",["Combien d'impôts payer ?","Qui sera le directeur ?","Quel logo choisir ?"],"C'est la première question de son début de correction."],
@@ -153,12 +153,12 @@ idee:{nom:"Idée et opportunité",ch:"Chapitre 4",
  c:[
  ["i1","Idée d'entrepreneuriat","Une représentation mentale d'un produit, d'un service ou d'une activité économique qui pourrait créer de la valeur pour un groupe de personnes. Elle constitue l'embryon d'un projet.",1],
  ["i2","Opportunité d'entrepreneuriat","Une situation favorable à la création de valeur par l'introduction d'un nouveau produit ou service.",1],
- ["i3","Défectuologie","Recenser tous les défauts d'un produit ou d'un service, les classer, puis chercher des solutions."],
- ["i4","Innovation croisée","Appliquer à un domaine ce qui fonctionne dans un autre."],
- ["i5","Reprise d'entreprise","Reprendre les activités d'une entreprise déjà existante."],
- ["i6","Franchise","Un acteur accorde à un autre le droit de reprendre son concept et de vendre ses produits ou services, moyennant une compensation financière."],
- ["i7","Innovation de produit","Elle porte sur le produit ou service vendu, en termes de fonctionnalité."],
- ["i8","Innovation de procédé","Elle porte sur la manière d'élaborer et de distribuer l'offre, en termes de coût et de qualité."]],
+ ["i3","Défectuologie","La défectuologie consiste à recenser tous les défauts, inconvénients ou faiblesses d'un produit ou d'un service, les classer en fonction de critères choisis et rechercher des solutions d'amélioration ou de suppression de ces éléments insatisfaisants.",1],
+ ["i4","Innovation croisée","Appliquer à un domaine ce qui fonctionne dans un autre.",1],
+ ["i5","Reprise d'entreprise","Reprendre les activités d'une entreprise déjà existante.",1],
+ ["i6","Franchise","Le franchiseur accorde au franchisé le droit de reprendre son concept et de vendre des produits ou des services moyennant une compensation financière.",1],
+ ["i7","Innovation de produit","L'innovation de produit concerne le produit ou service qui est commercialisé, en termes de fonctionnalité.",1],
+ ["i8","Innovation de procédé","L'innovation de procédé caractérise la manière dont cette offre est élaborée et distribuée, en termes de coût et de qualité.",1]],
  q:[],
  t:[
  ["it1","Idée d'entrepreneuriat","Une idée d'entrepreneuriat est une [représentation] [mentale] d'un produit, d'un service ou d'une activité économique qui pourrait créer de la [valeur] pour un groupe de personnes. Elle constitue l'[embryon] d'un projet."],
@@ -182,13 +182,13 @@ idee:{nom:"Idée et opportunité",ch:"Chapitre 4",
 ent:{nom:"L'entreprise",ch:"Chapitre 3",
  c:[
  ["e1","Entreprise (code des investissements)","Toute unité de production, de transformation ou de distribution de biens ou de services à caractère marchand, constituée par une personne physique ou morale établie légalement en République du Bénin.",1],
- ["e2","Environnement de l'entreprise","L'ensemble des facteurs extérieurs à l'entreprise et qui ont une influence sur elle."],
- ["e3","Finalités de l'entreprise","Les raisons pour lesquelles elle est acceptée par son environnement."],
+ ["e2","Environnement de l'entreprise","L'ensemble des facteurs extérieurs à l'entreprise et qui ont une influence sur elle.",1],
+ ["e3","Finalités de l'entreprise","Les raisons pour lesquelles elle est acceptée par son environnement.",1],
  ["e4","Établissement","Entreprise d'une seule personne, sans capital à constituer, mais avec une responsabilité illimitée sur les biens propres."],
  ["e5","SARL","Société à capital libre, dont les associés détiennent des parts sociales et répondent des dettes à concurrence de leurs apports."],
- ["e6","Société anonyme (SA)","Société dont les associés détiennent des actions ; capital minimum de 10 millions de FCFA."],
- ["e7","GIE","Groupement d'au moins deux personnes, pour une durée déterminée, qui facilite ou développe l'activité économique de ses membres."],
- ["e8","Société coopérative","Groupement autonome de personnes où la propriété et la gestion sont collectives et le pouvoir exercé démocratiquement."]],
+ ["e6","Société anonyme (SA)","La SA est une société commerciale dont les associés ou actionnaires détiennent un droit représenté par un titre négociable appelé « action ».",1],
+ ["e7","GIE","Le GIE est celui qui a pour but exclusif de mettre en œuvre pour une durée déterminée, tous les moyens propres à faciliter ou à développer l'activité économique de ses membres, à améliorer ou à accroître les résultats de cette activité.",1],
+ ["e8","Société coopérative","C'est un groupement autonome de personnes volontairement réunies pour satisfaire leurs aspirations et besoins économiques, sociaux et culturels communs, au moyen d'une entreprise dont la propriété et la gestion sont collectives et où le pouvoir est exercé démocratiquement et selon les principes coopératifs.",1]],
  q:[["eq1","Quelles sont les six fonctions citées par le cours ?","Logistique, production, direction, commerciale, financière, ressources humaines",["Achat, vente, stock, sport, presse, droit","Idée, marché, prix, produit, place, promotion","Primaire, secondaire, tertiaire, publique, privée, mixte"],"Astuce : L-P-D-C-F-R."]],
  t:[["et1","Entreprise (code des investissements du Bénin)","Toute unité de [production], de [transformation] ou de [distribution] de biens ou de services à caractère [marchand], constituée par une personne [physique] ou [morale] établie [légalement] en République du Bénin."]],
  o:[
@@ -209,17 +209,17 @@ ent:{nom:"L'entreprise",ch:"Chapitre 3",
  r:[["er1","Quelles sont les formes juridiques d'entreprises au Bénin et laquelle conseillez-vous à trois ingénieurs qui s'associent ?",["Phrase d'entrée et référence à l'OHADA","Entreprise individuelle : établissement, entreprenant","Sociétés : SARL, SA, GIE, coopérative","Avantages et inconvénients de chacune","« En supposant que… alors, du fait que… »","Choix : SARL pluripersonnelle, justifié","Conclusion"],"Corrigé complet : Chapitres 3 et 4, fichier 04, question 7."]]},
 mar:{nom:"Étude de marché",ch:"Chapitre 5",
  c:[
- ["m1","Étude de la demande","Étudier les acheteurs potentiels afin de mieux comprendre qui ils sont, ce qu'ils veulent et comment ils se comportent."],
- ["m2","Étude de l'offre","Étudier les produits et services déjà disponibles sur le marché, ainsi que les acteurs qui les proposent."],
- ["m3","Marché total","L'ensemble des clients potentiels."],
- ["m4","Marché accessible","Les clients que l'entreprise peut réellement atteindre compte tenu de ses ressources."],
- ["m5","Marché cible","Le segment prioritaire sur lequel concentrer les efforts commerciaux."],
- ["m6","Concurrents indirects","Ils répondent au même besoin par des solutions alternatives ou substituables."],
- ["m7","Données primaires","Des informations collectées spécifiquement pour les besoins de l'étude."],
- ["m8","Données secondaires","Des informations déjà existantes, produites par des tiers à d'autres fins."],
+ ["m1","Étude de la demande","Elle consiste à étudier les acheteurs potentiels du produit ou du service envisagé afin de mieux comprendre qui ils sont, ce qu'ils veulent et comment ils se comportent.",1],
+ ["m2","Étude de l'offre","Elle consiste à étudier les produits et services déjà disponibles sur le marché, ainsi que les acteurs qui les proposent.",1],
+ ["m3","Marché total","L'ensemble des clients potentiels.",1],
+ ["m4","Marché accessible","Ceux que l'entreprise peut réellement atteindre compte tenu de ses ressources.",1],
+ ["m5","Marché cible","Le segment prioritaire sur lequel concentrer les efforts commerciaux.",1],
+ ["m6","Concurrents indirects","Les concurrents indirects, quant à eux, répondent au même besoin par des solutions alternatives ou substituables.",1],
+ ["m7","Données primaires","Les données primaires sont des informations collectées spécifiquement pour les besoins de l'étude.",1],
+ ["m8","Données secondaires","Les données secondaires sont des informations déjà existantes, produites par des tiers à d'autres fins.",1],
  ["m9","Prix","L'expression monétaire de la valeur d'un bien ou service.",1],
  ["m10","Circuit de distribution","L'ensemble des intervenants qui prennent en charge les activités de distribution.",1],
- ["m11","Proposition de valeur unique","Ce qui distingue l'entreprise de la concurrence aux yeux du client."]],
+ ["m11","Proposition de valeur unique","Ce qui la distingue de la concurrence aux yeux du client.",1]],
  q:[
  ["mq1","Les trois axes d'une étude de marché sont :","la demande, l'offre et l'environnement",["le prix, la place et le logo","l'idée, le capital et le notaire","le passé, le présent et le futur"],"Astuce : D-O-E."],
  ["mq2","Les 4 P du marketing sont :","produit, prix, place, promotion",["projet, plan, permis, paiement","personnel, patron, production, profit","public, privé, primaire, pays"],""],
@@ -251,10 +251,10 @@ deb:{nom:"Entrepreneuriat",ch:"Chapitres 1 et 2",
  ["d1","Entrepreneuriat (référentiel de formation)","L'initiative d'une personne, qui saisit une opportunité en prenant des risques calculés, qui mobilise et gère des ressources pour créer, implanter et développer une entreprise.",1],
  ["d2","Entrepreneur (OIT)","Une personne qui a la capacité de repérer et d'évaluer les opportunités d'affaires, de mobiliser les ressources nécessaires, d'assumer les risques indispensables et d'entreprendre les actions appropriées pour assurer le succès de son activité.",1],
  ["d3","Entreprenant (OHADA)","Un entrepreneur individuel, personne physique qui, sur simple déclaration prévue dans l'Acte uniforme de l'OHADA, exerce une activité professionnelle civile, commerciale, artisanale ou agricole.",1],
- ["d4","Leadership","Capacité d'une personne à influencer positivement, à guider et à mobiliser les autres autour d'une vision ou d'un objectif commun."],
- ["d5","Innovation","Chercher à améliorer constamment l'existant ; nouveauté ou amélioration significative."],
- ["d6","Risque","Possibilité de survenance d'un événement indésirable, probabilité d'un péril ou d'un aléa."],
- ["d7","Auto-emploi","Situation où une personne exerce une activité professionnelle pour son propre compte."],
+ ["d4","Leadership","Le leadership est la capacité d'une personne à influencer positivement, à guider et à mobiliser les autres autour d'une vision ou d'un objectif commun.",1],
+ ["d5","Innovation","L'innovation est l'action d'innover, c'est-à-dire de chercher à améliorer constamment l'existant, par contraste avec l'invention ou la découverte.",1],
+ ["d6","Risque","Le risque est la possibilité de survenance d'un événement indésirable, la probabilité d'un péril ou d'un aléa.",1],
+ ["d7","Auto-emploi","L'auto-emploi désigne une situation dans laquelle une personne exerce une activité professionnelle pour son propre compte.",1],
  ["d8","Mythe","Idée reçue qui nourrit des illusions ou décourage les jeunes à se lancer."]],
  q:[],
  t:[["dt1","Entrepreneuriat (référentiel)","L'[initiative] d'une personne, qui saisit une [opportunité] en prenant des risques [calculés], qui [mobilise] et gère des [ressources] pour [créer], implanter et [développer] une entreprise."]],
@@ -315,6 +315,7 @@ const su=i=>S.n[i.id]===1,rate=i=>S.n[i.id]===0,du=m=>IT.filter(i=>i.m===m);
 const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
 const NOM={carte:"Définition",qcm:"Quiz",trou:"Texte à trous",ordre:"Touche les éléments dans le bon ordre",tri:"Trie",redac:"Rédaction"};
 
+const ORI=["<b>Résumé fait par Claude.</b> Retiens le sens.","<b>Texte du prof.</b> À savoir mot pour mot.","<b>Donné par le prof</b> dans son début de correction.","<b>Proposition de Claude</b>, selon la méthode du prof."];
 let neuf=null;
 function mur(){
  const l=du(S.m),n=l.filter(su).length,P=7;let k=0,h=[];
@@ -379,7 +380,7 @@ const VUE={
  carte(i,q,t){
   q.innerHTML=`${t}<h2>${E(i.q)}</h2><div class="def">Dis la définition à voix haute ou écris-la sur une feuille.</div><button class="p" id="rt">Voir la définition</button>`;
   $("#rt").onclick=()=>{q.querySelector(".def").textContent=i.r;$("#rt").remove();
-   q.insertAdjacentHTML("beforeend",`${i.mot?"<p>À savoir <b>mot pour mot</b>. Sois sévère avec toi-même.</p>":""}<div class="row"><button id="non">À revoir</button><button class="p" id="oui">Je la savais</button></div>`);
+   q.insertAdjacentHTML("beforeend",`<p>${ORI[i.mot||0]}</p><div class="row"><button id="non">À revoir</button><button class="p" id="oui">Je la savais</button></div>`);
    $("#non").onclick=()=>{note(i,false);avance()};$("#oui").onclick=()=>{note(i,true);avance()}};
  },
  trou(i,q,t){
