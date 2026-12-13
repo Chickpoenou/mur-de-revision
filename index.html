@@ -3,10 +3,10 @@
 <meta name="claude:search" content="Jeu de révision en français sur l'entrepreneuriat : validation de l'idée, entreprise, étude de marché. On répond à des quiz, cartes de définitions, textes à trous, exercices d'ordre et de tri. Chaque notion sue pose une brique de terre sur un mur.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1512);--ink:light-dark(#2b1710,#f7ebe4);--mut:light-dark(#6f5348,#c9aea2);--pan:light-dark(#f8ebe4,#2d201b);--line:light-dark(#dcc2b5,#553d33);--ter:#a63f1f;--link:light-dark(#8f3316,#ff9d78);--sky:light-dark(#a9dcef,#16384a);--sol:light-dark(#d9915f,#5b3522);--ok:light-dark(#17693a,#7fdca2);--okb:light-dark(#dff3e5,#173a26);--ko:light-dark(#a3122a,#ff9aa8);--kob:light-dark(#fde5e8,#4a1a22)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#fff;--ink:#2b1710;--mut:#6f5348;--pan:#f8ebe4;--line:#dcc2b5;--ter:#a63f1f;--link:#8f3316;--sky:#a9dcef;--sol:#d9915f;--ok:#17693a;--okb:#dff3e5;--ko:#a3122a;--kob:#fde5e8;--joint:#4d8ba3}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1512;--ink:#f7ebe4;--mut:#c9aea2;--pan:#2d201b;--line:#553d33;--link:#ff9d78;--sky:#16384a;--sol:#5b3522;--ok:#7fdca2;--okb:#173a26;--ko:#ff9aa8;--kob:#4a1a22;--joint:#4f8299}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 h1,h2,h3{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(23px,3.4vw,30px)}
 p{margin:0}button,textarea,input{font:inherit;color:inherit}
 .w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
@@ -16,7 +16,7 @@ button.p{background:var(--ter);border-color:var(--ter);color:#fff;text-align:cen
 #ciel{background:var(--sky)}#ciel .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end;padding-top:30px}
 #txt{padding-bottom:34px;display:grid;gap:14px;justify-items:start}#txt p{max-width:38ch}
 #mur{display:grid;gap:4px;padding:0 6px}
-.rg{display:flex;gap:4px;height:clamp(17px,3vw,25px)}.b{flex:1;border-radius:3px;border:1.5px dashed light-dark(#4d8ba3,#4f8299)}.b.h{flex:.48}.rg .v{visibility:hidden}
+.rg{display:flex;gap:4px;height:clamp(17px,3vw,25px)}.b{flex:1;border-radius:3px;border:1.5px dashed var(--joint)}.b.h{flex:.48}.rg .v{visibility:hidden}
 .b.on{border:0;background:linear-gradient(#c96a41,#b4532d);box-shadow:inset 0 -3px #8e3d1e,inset 0 2px #dd8a63}.b.on:nth-child(3n){background:linear-gradient(#d67c50,#bf6238)}.b.on:nth-child(4n+1){background:linear-gradient(#bb5730,#a24623)}
 .b.new{animation:t .5s}@keyframes t{0%{transform:translateY(-60px);opacity:0}70%{transform:translateY(3px)}}
 #sol{height:20px;background:var(--sol)}
@@ -45,7 +45,14 @@ textarea.ct{min-height:150px}
 @media(max-width:420px){#modes button{padding:12px}#modes b{font-size:17px}}
 @media(max-width:600px){.tx table,.tx tbody,.tx tr,.tx td{display:block}.tx thead{display:none}.tx tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}.tx td{border:0;padding:6px 12px}.tx td:first-child{background:var(--pan);font-weight:700}.tx td:not(:first-child)::before{content:attr(data-l);display:block;font-size:14px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#pb{background:#a3122a;color:#fff;padding:14px 18px}
 </style></head><body>
+<noscript><p id="pb">JavaScript est désactivé. Sur iPhone : Réglages, Safari, Avancé, puis active JavaScript et recharge la page.</p></noscript>
+<script>
+var panne="";
+window.onerror=function(m,f,l,c){panne=panne||(m+" (ligne "+l+", colonne "+c+")")};
+window.addEventListener("load",function(){if(window.pret)return;var d=document.createElement("p");d.id="pb";d.textContent=panne?"Le site n'a pas démarré. Envoie une capture de ce message : "+panne:"La page n'est pas chargée en entier. Vérifie ta connexion, puis recharge la page.";document.body.insertBefore(d,document.body.firstChild)});
+</script>
 <main id="acc">
 <section id="ciel"><div class="w"><div id="txt"><h1>Monte ton mur de révision</h1><p id="etat"></p><button class="p" id="go">Faire une étude de cas</button></div><div id="mur" role="img"></div></div><div id="sol"></div></section>
 <section id="dev" class="w"><h2>Comme au devoir</h2><p>Réponds d'abord seul, puis compare avec la copie corrigée.</p><div id="gros"></div></section>
@@ -58,7 +65,7 @@ textarea.ct{min-height:150px}
 </main>
 <main id="jeu" class="w" hidden><div id="haut"><button id="quit">Quitter</button><div id="bar"><i></i></div><span id="sc"></span></div><div id="q" aria-live="polite"></div></main>
 <script>
-{
+(function(){
 // Contenu du site. Les QCM des chapitres 1 à 4 sont ajoutés par construire.py à partir des fichiers 05.
 // c = cartes [id, notion, définition, origine : 1 texte du cours, 2 correction du prof, 3 proposition de Claude, rien = résumé] ; q = QCM [id, question, bonne réponse, [mauvaises], explication]
 // t = textes à trous ; o = remise en ordre ; s = tri [id, phrase, catégorie, explication] ; r = rédaction
@@ -305,7 +312,7 @@ const COURS = [["c1-01", 1, 1, "Définissez l'entrepreneuriat et citez ses trois
 
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const mel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 // accepte une seule faute de frappe dans un mot long
 const proche=(a,b)=>{if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
 
@@ -326,6 +333,7 @@ const CLE="gc5-mur-v1";let S={n:{},m:"cas",best:0,txt:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(CLE)||"{}"))}catch(e){}
 if(!DATA[S.m])S.m="cas";
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+const rang=i=>S.n[i.id]===undefined?.5:S.n[i.id];
 const su=i=>S.n[i.id]===1,rate=i=>S.n[i.id]===0,du=m=>IT.filter(i=>i.m===m);
 const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
 const NOM={carte:"Définition",qcm:"Quiz",trou:"Texte à trous",ordre:"Touche les éléments dans le bon ordre",tri:"Trie",redac:"Rédaction"};
@@ -377,7 +385,7 @@ function listeCours(){
  page(`<h2>Questions de cours</h2><p>${nsu(QC)} sues sur ${QC.length}. Les réponses suivent la méthode du prof.</p><div class="fil">${[[0,"Toutes"],[9,"Prioritaires"],[8,"À revoir"],[1,"Chap. 1"],[2,"Chap. 2"],[3,"Chap. 3"],[4,"Chap. 4"],[5,"Chap. 5"]].map(([v,n])=>`<button data-f="${v}" aria-pressed="${v===fch}">${n}</button>`).join("")}</div>${l.length?'<button class="p" id="tt">M\'interroger sur 5 questions au hasard</button>':"<p>Aucune question ici pour l'instant.</p>"}<div class="li">${l.map((i,k)=>`<button data-k="${k}"><span>${E(i.q)}<small>Chapitre ${i.ch}${i.pr?", prioritaire":""}</small></span>${etat(i)}</button>`).join("")}</div>`,null);
  $("#q").onclick=e=>{const b=e.target.closest("button");if(!b||!(b.id==="tt"||b.dataset.f||b.dataset.k))return;
   if(b.dataset.f){fch=+b.dataset.f;listeCours();return}
-  b.id==="tt"?suis(mel(l).sort((a,b)=>(S.n[a.id]??.5)-(S.n[b.id]??.5)).slice(0,5),0,"cours",listeCours):suis([l[+b.dataset.k]],0,"cours",listeCours)};
+  b.id==="tt"?suis(mel(l).sort((a,b)=>rang(a)-rang(b)).slice(0,5),0,"cours",listeCours):suis([l[+b.dataset.k]],0,"cours",listeCours)};
 }
 function blanc(){
  // trois questions de cours (chapitres 3 et 4 d'abord), puis un cas complet
@@ -396,7 +404,7 @@ $("#raz").onclick=()=>{
 let file=[],pos=0,bons=0,faits=0,mode="",debut=0,tic=null,touche=null;
 function lance(k){
  retour=null;mode=k;pos=bons=faits=0;touche=null;debut=du(S.m).filter(su).length;
- const l=du(S.m),poids=x=>mel(x).sort((a,b)=>(S.n[a.id]??.5)-(S.n[b.id]??.5));
+ const l=du(S.m),poids=x=>mel(x).sort((a,b)=>rang(a)-rang(b));
  if(k==="chrono")return chrono();
  if(k==="err")file=mel(IT.filter(rate)).slice(0,15);
  else if(k==="seance"){
@@ -485,5 +493,6 @@ function fin(quitte){
 }
 addEventListener("keydown",e=>{if(touche&&!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(e.key))touche(+e.key-1)});
 accueil();
-}
+window.pret=true;
+})();
 </script></body></html>
