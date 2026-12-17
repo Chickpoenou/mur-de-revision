@@ -2,6 +2,10 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Mur de révision</title>
 <meta name="claude:search" content="Jeu de révision en français sur l'entrepreneuriat : validation de l'idée, entreprise, étude de marché. On répond à des quiz, cartes de définitions, textes à trous, exercices d'ordre et de tri. Chaque notion sue pose une brique de terre sur un mur.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<script>
+(function(){var V="2026-12-17-1";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;if(sessionStorage.getItem("mur-v")===j.v)return;sessionStorage.setItem("mur-v",j.v);location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash)}).catch(function(){})}catch(e){}})();
+</script>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#2b1710;--mut:#6f5348;--pan:#f8ebe4;--line:#dcc2b5;--ter:#a63f1f;--link:#8f3316;--sky:#a9dcef;--sol:#d9915f;--ok:#17693a;--okb:#dff3e5;--ko:#a3122a;--kob:#fde5e8;--joint:#4d8ba3}
 @media(prefers-color-scheme:dark){:root{--bg:#1d1512;--ink:#f7ebe4;--mut:#c9aea2;--pan:#2d201b;--line:#553d33;--link:#ff9d78;--sky:#16384a;--sol:#5b3522;--ok:#7fdca2;--okb:#173a26;--ko:#ff9aa8;--kob:#4a1a22;--joint:#4f8299}}
@@ -183,8 +187,16 @@ idee:{nom:"Idée et opportunité",ch:"Chapitre 4",
  ["i5","Reprise d'entreprise","Reprendre les activités d'une entreprise déjà existante.",1],
  ["i6","Franchise","Le franchiseur accorde au franchisé le droit de reprendre son concept et de vendre des produits ou des services moyennant une compensation financière.",1],
  ["i7","Innovation de produit","Concerne le produit ou service qui est commercialisé, en termes de fonctionnalité.",1],
- ["i8","Innovation de procédé","Caractérise la manière dont cette offre est élaborée et distribuée, en termes de coût et de qualité.",1]],
- q:[],
+ ["i8","Innovation de procédé","Caractérise la manière dont cette offre est élaborée et distribuée, en termes de coût et de qualité.",1],
+ ["i9", "Avantages de la reprise d'entreprise", "La relation avec les clients et les fournisseurs existe déjà ; le message de continuité est un atout ; les données du présent et du passé sont disponibles ; l'incertitude est réduite et le risque beaucoup plus faible.", 1],
+ ["i10", "Limites de la reprise d'entreprise (hors cours)", "Des moyens financiers importants pour racheter ; le risque d'hériter des dettes, d'une mauvaise réputation ou d'un matériel usé ; une marge de manœuvre limitée par l'organisation et le personnel en place.", 3],
+ ["i11", "Avantages de la franchise", "Un accompagnement considérable du franchiseur ; on peut créer sans idée innovante. Hors cours : un concept, une marque et des méthodes éprouvés, donc un risque moindre.", 1],
+ ["i12", "Limites de la franchise", "L'accompagnement est payant (droit d'entrée, redevances). Hors cours : la dépendance au franchiseur, peu de liberté pour innover, et une mauvaise image du réseau peut nuire à tous.", 1]],
+ q:[
+ ["iq1", "Pourquoi la reprise d'entreprise est-elle moins risquée ?", "Les données du présent et du passé sont disponibles, donc l'incertitude est réduite", ["On ne paie rien pour reprendre", "Le franchiseur accompagne le repreneur", "Il faut une idée innovante"], "Le cours : incertitude réduite, risque beaucoup plus faible."],
+ ["iq2", "Quelle limite de la franchise le cours donne-t-il ?", "L'accompagnement est payant (droit d'entrée, redevances)", ["Il faut une idée innovante", "On hérite des dettes de l'ancien patron", "Il n'y a aucun accompagnement"], "Accompagnement considérable, mais payant."],
+ ["iq3", "Racheter une entreprise en difficulté expose surtout à :", "hériter de ses dettes et de sa mauvaise réputation", ["payer des redevances à un franchiseur", "perdre le droit d'utiliser une marque", "ne plus avoir de concurrents"], "Limite de la reprise (complément hors cours)."],
+ ["iq4", "Le message de continuité est un avantage :", "de la reprise d'une entreprise qui fonctionnait bien", ["de la franchise", "de l'innovation de procédé", "de toute création partie de rien"], "Les clients voient que l'activité continue."]],
  t:[
  ["it1","Idée d'entrepreneuriat","Une idée d'entrepreneuriat est une [représentation] [mentale] d'un produit, d'un service ou d'une activité économique qui pourrait créer de la [valeur] pour un groupe de personnes. Elle constitue l'[embryon] d'un projet."],
  ["it2","Opportunité d'entrepreneuriat","Une opportunité d'entrepreneuriat est une situation [favorable] à la [création] de [valeur] par l'[introduction] d'un nouveau produit ou service."]],
@@ -202,7 +214,8 @@ idee:{nom:"Idée et opportunité",ch:"Chapitre 4",
  ["is6","Racheter une briqueterie dont le patron part à la retraite","Reprise"],
  ["is7","Payer pour vendre sous l'enseigne d'une marque connue","Franchise"],
  ["is8","Réduire le gaspillage de béton avec une nouvelle méthode","Innovation","C'est une innovation de procédé."],
- ["is9","Proposer un modèle de bloc qui n'existait pas","Innovation","C'est une innovation de produit."]]}],
+ ["is9","Proposer un modèle de bloc qui n'existait pas","Innovation","C'est une innovation de produit."]]},
+ {titre: "Reprise ou franchise ?", cat: ["Avantage de la reprise", "Limite de la reprise", "Avantage de la franchise", "Limite de la franchise"], l: [["is10", "Les clients et les fournisseurs sont déjà là", "Avantage de la reprise"], ["is11", "On peut hériter des dettes de l'ancien patron", "Limite de la reprise"], ["is12", "On crée sans idée innovante", "Avantage de la franchise"], ["is13", "Il faut payer un droit d'entrée et des redevances", "Limite de la franchise"], ["is14", "Les données du passé sont disponibles", "Avantage de la reprise"], ["is15", "Le franchiseur accompagne beaucoup", "Avantage de la franchise"], ["is16", "Le matériel repris peut être usé", "Limite de la reprise"], ["is17", "On a peu de liberté pour innover", "Limite de la franchise"]]}],
  r:[["ir1","Définissez l'idée et l'opportunité d'entrepreneuriat et relevez ce qui les distingue.",["Phrase d'entrée sur la distinction","Définition de l'idée, mot pour mot","Définition de l'opportunité, mot pour mot","Différence : la création de valeur","Les 3 conditions : valeur, faisable, rentable","Exemple BTP et conclusion"],"Corrigé complet : Chapitres 3 et 4, fichier 04, question 4."]]},
 ent:{nom:"L'entreprise",ch:"Chapitre 3",
  c:[
@@ -214,7 +227,11 @@ ent:{nom:"L'entreprise",ch:"Chapitre 3",
  ["e6","Société anonyme (SA)","Une société commerciale dont les associés ou actionnaires détiennent un droit représenté par un titre négociable appelé « action ». Ils ne supportent les pertes éventuelles qu'à concurrence de leurs apports.",1],
  ["e7","GIE","Celui qui a pour but exclusif de mettre en œuvre pour une durée déterminée, tous les moyens propres à faciliter ou à développer l'activité économique de ses membres, à améliorer ou à accroître les résultats de cette activité.",1],
  ["e8","Société coopérative","Un groupement autonome de personnes volontairement réunies pour satisfaire leurs aspirations et besoins économiques, sociaux et culturels communs, au moyen d'une entreprise dont la propriété et la gestion sont collectives et où le pouvoir est exercé démocratiquement et selon les principes coopératifs.",1],
- ["e9", "Classification juridique (correction du prof)", "Elle distingue les entreprises publiques et les entreprises privées. Le privé regroupe l'entreprise individuelle (établissement, entreprenant) et la société (sociétés commerciales, société coopérative).", 2]],
+ ["e9", "Classification juridique (correction du prof)", "Elle distingue les entreprises publiques et les entreprises privées. Le privé regroupe l'entreprise individuelle (établissement, entreprenant) et la société (sociétés commerciales, société coopérative).", 2],
+ ["e10", "Caractéristiques fondamentales de l'entreprise", "Une entreprise présente six caractéristiques : des objectifs, des ressources, une organisation, une activité, des relations avec l'extérieur et la capacité à poursuivre ses activités dans le temps.", 1],
+ ["e11", "Ressources de l'entreprise", "Humaines, financières, matérielles, techniques et informationnelles.", 1],
+ ["e12", "Organisation de l'entreprise", "Elle permet de répartir les responsabilités et de coordonner les différentes opérations.", 1],
+ ["e13", "Entreprise ou activité occasionnelle ?", "Réparer une fois le mur d'un voisin est une activité occasionnelle ; tenir une équipe, un carnet de commandes et des comptes, c'est une entreprise.", 3]],
  q:[["eq1","Quelles sont les six fonctions citées par le cours ?","Logistique, production, direction, commerciale, financière, ressources humaines",["Achat, vente, stock, sport, presse, droit","Idée, marché, prix, produit, place, promotion","Primaire, secondaire, tertiaire, publique, privée, mixte"],"Astuce : L-P-D-C-F-R."],
  ["eq-p1", "On te demande de définir l'entreprise selon le code des investissements du Bénin. Que donnes-tu ?", "Cette définition seule", ["Cette définition, puis « unité économique et juridique »", "Plusieurs définitions, pour montrer que je connais le cours", "Une définition avec mes propres mots"], "Correction du prof en classe : la définition demandée, rien d'autre."],
  ["eq-p2", "Comment ouvres-tu le second volet (les deux composantes de l'activité) ?", "« L'activité de l'entreprise peut se décomposer en deux phases distinctes… »", ["« De cette définition, l'activité de l'entreprise… »", "« Suite de la question 1… »", "« Par l'opération de production… »"], "« De cette définition » renvoie le correcteur en haut, alors que tu as changé de volet : le prof l'a reproché."],
@@ -222,13 +239,18 @@ ent:{nom:"L'entreprise",ch:"Chapitre 3",
  ["eq-p4", "Après le premier volet, que mets-tu avant le second ?", "Une ligne sautée, sans phrase de transition", ["Une phrase de transition qui relie les deux volets", "« De cette définition… »", "Rien, j'enchaîne sur la même ligne"], "Le prof : « Ne mettez pas de phrase de transition. »"],
  ["eq-p5", "Pour expliquer la répartition des richesses, que fais-tu ?", "Je reprends les mots du cours : rémunérer les facteurs de production, payer les charges sociales et fiscales, réaliser un surplus", ["Je formule ma propre phrase", "Je donne seulement un exemple", "Je la laisse de côté"], "En classe, une phrase personnelle sur ce point « ne tient pas » : restitue le cours."],
  ["eq-p6", "Dans la classification juridique, que dis-tu des entreprises privées ?", "Elles regroupent l'entreprise individuelle et la société", ["Rien, le cours ne parle que du public", "Elles appartiennent à l'État", "Ce sont uniquement les SARL"], "Le polycopié s'arrête au public. En classe, le prof a dit qu'une réponse sans le privé est faite « à moitié »."],
- ["eq-p7", "Où le prof range-t-il la société coopérative ?", "Dans la société", ["Dans l'entreprise individuelle", "Dans le secteur public", "Avec le GIE"], "Elle ne doit pas être confondue avec le GIE."]],
+ ["eq-p7", "Où le prof range-t-il la société coopérative ?", "Dans la société", ["Dans l'entreprise individuelle", "Dans le secteur public", "Avec le GIE"], "Elle ne doit pas être confondue avec le GIE."],
+ ["eq2", "Laquelle n'est PAS une caractéristique fondamentale de l'entreprise ?", "Avoir au moins 10 salariés", ["Disposer de ressources humaines, financières, matérielles, techniques et informationnelles", "Avoir une organisation qui répartit les responsabilités", "Pouvoir poursuivre ses activités dans le temps"], "La taille ne fait pas partie des six caractéristiques : objectifs, ressources, organisation, activité, relations, durée."],
+ ["eq3", "Les ressources de l'entreprise, selon le cours, sont :", "humaines, financières, matérielles, techniques et informationnelles", ["le capital, le travail et la terre", "les clients, les fournisseurs et l'État", "la production, la vente et la publicité"], "Cinq ressources : H, F, M, T, I."],
+ ["eq4", "Qu'est-ce qui distingue une entreprise d'une activité occasionnelle ?", "La capacité à poursuivre ses activités dans le temps", ["Le fait de gagner de l'argent une fois", "Le fait d'avoir un logo", "Le fait de travailler seul"], "Une entreprise dure : une équipe, des commandes, des comptes."]],
  t:[["et1","Entreprise (code des investissements du Bénin)","Toute unité de [production], de [transformation] ou de [distribution] de biens ou de services à caractère [marchand], constituée par une personne [physique] ou [morale] établie [légalement] en République du Bénin."],
- ["et2", "Annonce des deux phases (second volet)", "L'activité de l'entreprise peut se décomposer en deux [phases] [distinctes] : l'activité [productive] et l'activité de [répartition] des [richesses]."]],
+ ["et2", "Annonce des deux phases (second volet)", "L'activité de l'entreprise peut se décomposer en deux [phases] [distinctes] : l'activité [productive] et l'activité de [répartition] des [richesses]."],
+ ["et3", "Activité et relations de l'entreprise", "Une entreprise a une activité destinée à répondre à des [besoins] [identifiés] et des relations avec différents acteurs [extérieurs] qui influencent son [fonctionnement]."]],
  o:[
  ["eo1","De la plus petite à la plus grande entreprise",["Micro : moins de 10 personnes, jusqu'à 30 millions","Petite : moins de 50, jusqu'à 150 millions","Moyenne : moins de 200, jusqu'à 2 milliards","Grande : plus de 200, plus de 2 milliards"]],
  ["eo2","Choisir une forme juridique dans une copie",["Citer toutes les formes juridiques","Donner les avantages et les inconvénients","Poser l'hypothèse : « En supposant que… »","Choisir : « alors, du fait que…, la forme appropriée est… »"]],
- ["eo3", "La réponse attendue par le prof : entreprise et deux composantes", ["Définition du code des investissements, seule", "Une ligne sautée, sans phrase de transition", "Annonce des deux phases, point", "À la ligne : explication de l'activité productive", "Explication de la répartition des richesses, avec les mots du cours"]]],
+ ["eo3", "La réponse attendue par le prof : entreprise et deux composantes", ["Définition du code des investissements, seule", "Une ligne sautée, sans phrase de transition", "Annonce des deux phases, point", "À la ligne : explication de l'activité productive", "Explication de la répartition des richesses, avec les mots du cours"]],
+ ["eo4", "Les six caractéristiques de l'entreprise, dans l'ordre du cours", ["Des objectifs", "Des ressources", "Une organisation", "Une activité", "Des relations avec l'extérieur", "La capacité à durer dans le temps"]]],
  s:[
  {titre:"Macro ou micro-environnement ?",cat:["Macro","Micro"],l:[
  ["es1","Les fournisseurs de ciment","Micro"],
@@ -259,7 +281,14 @@ mar:{nom:"Étude de marché",ch:"Chapitre 5",
  ["m13", "Demande et offre", "L'étude de la demande, ce sont les clients ; l'étude de l'offre, ce sont les concurrents, ceux qui font la même chose avant vous.", 2],
  ["m14", "Livraison", "Elle relève de la place, c'est-à-dire de la manière dont le produit arrive chez le client.", 2],
  ["m15", "Marketing produit", "Il va au-delà de la description du produit : emballage, couleur, forme, grosseur.", 2],
- ["m16", "Comportement d'achat", "Comprendre comment les clients prennent leur décision d'achat, ce qui influence leur choix et quelles habitudes ils adoptent. Il varie selon la catégorie de clients.", 2]],
+ ["m16", "Comportement d'achat", "Comprendre comment les clients prennent leur décision d'achat, ce qui influence leur choix et quelles habitudes ils adoptent. Il varie selon la catégorie de clients.", 2],
+ ["m17", "Place", "Elle répond à la question : « Comment le produit arrive chez le client ? »", 1],
+ ["m18", "Canaux de distribution", "On en dénombre les canaux de distribution directs, les canaux de distribution indirects et les canaux de distribution en ligne.", 1],
+ ["m19", "Canal de distribution en ligne", "Il désigne le processus de vente de produits ou de services sur internet.", 1],
+ ["m20", "Promotion", "Elle répond à la question : « Comment on se fait connaître avec peu de moyens ? »", 1],
+ ["m21", "La communication", "Elle passe tout d'abord par la publicité, par affichage traditionnel ou par les réseaux sociaux. Il y a aussi la promotion des ventes, la force de vente, le marketing direct et les relations publiques.", 1],
+ ["m22", "Logo", "Ce qui caractérise l'entreprise, ce qui l'identifie au sein d'un secteur particulier.", 1],
+ ["m23", "Techniques de communication", "La publicité télévisée et radio, les imprimés publicitaires, les relations publiques, les événements et salons professionnels, le marketing des réseaux sociaux, le marketing par e-mail et le marketing d'influence.", 1]],
  q:[
  ["mq1","Les trois axes d'une étude de marché sont :","la demande, l'offre et l'environnement",["le prix, la place et le logo","l'idée, le capital et le notaire","le passé, le présent et le futur"],"Astuce : D-O-E."],
  ["mq2","Les 4 P du marketing sont :","produit, prix, place, promotion",["projet, plan, permis, paiement","personnel, patron, production, profit","public, privé, primaire, pays"],""],
@@ -271,11 +300,19 @@ mar:{nom:"Étude de marché",ch:"Chapitre 5",
  ["mq8", "Dans les 4 P, le service de livraison relève :", "de la place", ["du produit", "du prix", "de la promotion"], "La place, c'est comment le produit arrive chez le client."],
  ["mq9", "Dans un cas pratique, le comportement d'achat se décrit :", "pour chaque catégorie de clients", ["une seule fois pour tous les clients", "seulement pour le client le plus riche", "à partir du prix des concurrents"], "Il varie d'une catégorie de clients à l'autre."],
  ["mq10", "On mesure la taille du marché à partir :", "des données de l'enquête (questionnaire, entretiens)", ["du nombre d'habitants du pays seulement", "du capital de départ", "du prix de vente"], "Ces données disent combien on peut vendre par mois, par semestre et par an."],
- ["mq11", "En marketing, le produit se décrit aussi par :", "l'emballage, la couleur, la forme et la grosseur", ["le nombre de concurrents", "le circuit de distribution", "le taux d'inflation"], ""]],
- t:[["mt1","Les trois marchés","On distingue généralement le marché [total] (l'ensemble des clients potentiels), le marché [accessible] (ceux que l'entreprise peut réellement atteindre compte tenu de ses ressources) et le marché [cible] (le segment prioritaire sur lequel concentrer les efforts commerciaux)."]],
+ ["mq11", "En marketing, le produit se décrit aussi par :", "l'emballage, la couleur, la forme et la grosseur", ["le nombre de concurrents", "le circuit de distribution", "le taux d'inflation"], ""],
+ ["mq12", "Les trois types de canaux de distribution sont :", "directs, indirects et en ligne", ["primaires, secondaires et tertiaires", "total, accessible et cible", "produit, prix et place"], "Direct, indirect, en ligne."],
+ ["mq13", "La promotion répond à la question :", "« Comment on se fait connaître avec peu de moyens ? »", ["« Comment le produit arrive chez le client ? »", "« Combien coûte le produit ? »", "« Qui sont nos concurrents ? »"], "La question « comment le produit arrive chez le client » est celle de la place."],
+ ["mq14", "« Ce qui caractérise l'entreprise, ce qui l'identifie au sein d'un secteur particulier » définit :", "le logo", ["la franchise", "le circuit de distribution", "la proposition de valeur unique"], "Le logo fait partie de la promotion."],
+ ["mq15", "Laquelle n'est PAS une technique de communication du cours ?", "La livraison sur le chantier", ["Le marketing d'influence", "Les salons professionnels", "Les imprimés publicitaires"], "La livraison relève de la place, pas de la promotion."],
+ ["mq16", "Vendre ses blocs sur internet, c'est utiliser un canal de distribution :", "en ligne", ["indirect", "direct", "de promotion des ventes"], "Le canal en ligne, c'est la vente sur internet."]],
+ t:[["mt1","Les trois marchés","On distingue généralement le marché [total] (l'ensemble des clients potentiels), le marché [accessible] (ceux que l'entreprise peut réellement atteindre compte tenu de ses ressources) et le marché [cible] (le segment prioritaire sur lequel concentrer les efforts commerciaux)."],
+ ["mt2", "Circuit de distribution", "On appelle circuit de distribution l'ensemble des [intervenants] qui prennent en charge les activités de [distribution], c'est-à-dire les activités qui font passer un produit de son état de [production] à son état de [consommation]."],
+ ["mt3", "Logo", "Un logo est ce qui [caractérise] l'entreprise, ce qui l'[identifie] au sein d'un [secteur] particulier."]],
  o:[
  ["mo1","L'étude de la demande, dans l'ordre du cours",["Le profil des clients","Les besoins et attentes","Le comportement d'achat","La taille du marché"]],
- ["mo2","Du plus grand marché au plus petit",["Marché total","Marché accessible","Marché cible"]]],
+ ["mo2","Du plus grand marché au plus petit",["Marché total","Marché accessible","Marché cible"]],
+ ["mo3", "La communication, dans l'ordre du cours", ["La publicité", "La promotion des ventes", "La force de vente", "Le marketing direct", "Les relations publiques"]]],
  s:[
  {titre:"Demande, offre ou environnement ?",cat:["Demande","Offre","Environnement"],l:[
  ["ms1","Le niveau de revenus des clients","Demande"],
@@ -288,7 +325,8 @@ mar:{nom:"Étude de marché",ch:"Chapitre 5",
  ["ms7","Vendre les blocs directement sur le chantier","Place"],
  ["ms8","Montrer un mur de démonstration sur les réseaux","Promotion"],
  ["ms9","Proposer plusieurs modèles de blocs","Produit"],
- ["ms10","Fixer un montant supérieur aux coûts","Prix"]]}],
+ ["ms10","Fixer un montant supérieur aux coûts","Prix"]]},
+ {titre: "Place ou promotion ?", cat: ["Place", "Promotion"], l: [["ms11", "Vendre directement sur le chantier", "Place"], ["ms12", "Vendre par un dépôt de matériaux", "Place"], ["ms13", "Vendre sur internet", "Place"], ["ms14", "Livrer les blocs chez le client", "Place"], ["ms15", "Publier des photos de murs sur les réseaux sociaux", "Promotion"], ["ms16", "Tenir un stand dans un salon professionnel", "Promotion"], ["ms17", "Créer un logo", "Promotion"], ["ms18", "Distribuer des prospectus", "Promotion"]]}],
  r:[["mr1","Réalisez l'étude de marché d'une entreprise de blocs de terre comprimée (BTC).",["Introduction avec la définition de l'étude de marché","Collecte : données primaires et secondaires","Demande : profil, besoins, comportement, taille","Offre : concurrents directs et indirects, forces et faiblesses","Environnement : économique, socioculturel, technologique, juridique","Les 4 P","Hypothèses annoncées, aucun chiffre inventé présenté comme réel","Conclusion"],"Corrigé complet : Chapitre 5, fichier 04."]]},
 deb:{nom:"Entrepreneuriat",ch:"Chapitres 1 et 2",
  c:[
@@ -363,7 +401,9 @@ if(!DATA[S.m])S.m="cas";
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
 const rang=i=>S.n[i.id]===undefined?.5:S.n[i.id];
 const su=i=>S.n[i.id]===1,rate=i=>S.n[i.id]===0,du=m=>IT.filter(i=>i.m===m);
-const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
+const ANN_IT=new Set(["e1", "et1", "et2", "eo3", "eq-p1", "eq-p2", "eq-p3", "eq-p4", "eq-p5", "34-1.1", "34-1.2", "34-1.3", "34-1.4", "34-1.5", "e10", "e11", "e12", "e13", "eq2", "eq3", "eq4", "et3", "eo4", "eo1", "34-1.6", "34-1.7", "34-1.8", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "eq-p6", "34-2.3", "34-2.5", "34-2.6", "34-2.7", "34-2.8", "es7", "es8", "es9", "d3", "e8", "eq-p7", "34-2.9", "12-3.7", "12-2.1", "12-2.2", "12-2.3", "12-2.4", "12-2.5", "12-2.6", "i1", "i2", "it1", "it2", "io1", "io2", "34-3.1", "34-3.2", "34-3.3", "i4", "i5", "i6", "i7", "i8", "34-3.6", "34-3.7", "is6", "is7", "is8", "is9", "i9", "i10", "i11", "i12", "iq1", "iq2", "iq3", "iq4", "is10", "is11", "is12", "is13", "is14", "is15", "is16", "is17", "12-3.3", "12-3.4", "m10", "m14", "mq2", "mq8", "ms7", "ms8", "m17", "m18", "m19", "m20", "m21", "m22", "m23", "mq12", "mq13", "mq14", "mq15", "mq16", "mt2", "mt3", "mo3", "ms11", "ms12", "ms13", "ms14", "ms15", "ms16", "ms17", "ms18"]);
+const annl=()=>IT.filter(i=>i.t!=="redac"&&(ANN_IT.has(i.id)||i.m==="val"));
+const MODES=[["seance","Séance guidée","10 exercices mélangés, tes points faibles d'abord"],["ann","Notions annoncées","Les 10 questions annoncées"],["carte","Définitions","Récite, puis retourne la carte"],["qcm","Quiz","Questions à choix, réponse expliquée"],["trou","Textes à trous","Les définitions mot pour mot"],["ordre","Remets en ordre","Les étapes et les listes du cours"],["tri","Trie","Range chaque phrase au bon endroit"],["chrono","Contre la montre","60 secondes, vrai ou faux"],["redac","Rédige","Comme en composition, avec une grille"],["err","Mes erreurs","Reprends tout ce que tu as raté"]];
 const NOM={carte:"Définition",qcm:"Quiz",trou:"Texte à trous",ordre:"Touche les éléments dans le bon ordre",tri:"Trie",redac:"Rédaction"};
 
 const ORI=["<b>Résumé fait par Claude.</b> Retiens le sens.","<b>Texte du prof.</b> À savoir mot pour mot.","<b>Correction du prof</b> en classe.","<b>Proposition de Claude</b>, selon la méthode du prof."];
@@ -384,8 +424,9 @@ function accueil(){
  $("#gros").innerHTML=[["cas","Études de cas",`${CAS.length} cas, ${CQ.length} questions : ${nsu(CQ)} sues`],["cours","Questions de cours",`${QC.length} questions : ${nsu(QC)} sues`],["blanc","Devoir blanc","Un sujet tiré au hasard, à faire sur feuille"]].map(([g,t,d])=>`<button data-g="${g}"><b>${t}</b><span>${d}</span></button>`).join("");
  const l=du(S.m),e=IT.filter(rate).length;
  $("#modes").innerHTML=MODES.map(([k,t,d])=>{
-  const n=k==="err"?e:k==="seance"||k==="chrono"?1:l.filter(i=>i.t===k).length;
-  const s=k==="err"?(e?"Tous thèmes réunis":"Aucune erreur à reprendre"):k==="chrono"&&S.best?`Ton record : ${S.best} points`:n?d:"Pas d'exercice pour ce thème";
+  const n=k==="err"?e:k==="ann"?annl().length:k==="seance"||k==="chrono"?1:l.filter(i=>i.t===k).length;
+  const nsus=k==="ann"?annl().filter(su).length:l.filter(i=>i.t===k&&su(i)).length;
+  const s=k==="ann"?`Tous thèmes réunis : ${nsus} sue${nsus>1?"s":""} sur ${n}`:k==="err"?(e?"Tous thèmes réunis":"Aucune erreur à reprendre"):["carte","qcm","trou","ordre","tri"].includes(k)&&n?`${d}. ${nsus} sue${nsus>1?"s":""} sur ${n}`:k==="chrono"&&S.best?`Ton record : ${S.best} points`:n?d:"Pas d'exercice pour ce thème";
   return`<button data-k="${k}"${n?"":" disabled"}><b>${t}${k==="err"&&e?` (${e})`:""}</b><span>${s}</span></button>`}).join("");
 }
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.m=b.dataset.m;sauve();const x=$("#tabs").scrollLeft;accueil();$("#tabs").scrollLeft=x;$(`#tabs [data-m=${S.m}]`).focus()};
@@ -435,6 +476,7 @@ function lance(k){
  const l=du(S.m),poids=x=>mel(x).sort((a,b)=>rang(a)-rang(b));
  if(k==="chrono")return chrono();
  if(k==="err")file=mel(IT.filter(rate)).slice(0,15);
+ else if(k==="ann")file=poids(annl()).slice(0,15);
  else if(k==="seance"){
   const t={carte:2,trou:1,qcm:3,ordre:1,tri:3};file=[];
   for(const x in t)file.push(...poids(l.filter(i=>i.t===x)).slice(0,t[x]));
